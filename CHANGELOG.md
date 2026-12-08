@@ -16,6 +16,10 @@ SCPN Reactor Kernels — CHANGELOG
 
 ### Fixed
 
+- The README's section on consuming the library names a release tag or a
+  pinned commit as the install source; it no longer says that no release
+  exists.
+
 - `require_segments`, `require_circle_points` and `require_rings` refuse a
   count that is not an integer with `GeometryError`. An integral float such
   as `8.0` used to pass the guard and then fail inside `unit_circle`,

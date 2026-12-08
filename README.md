@@ -203,8 +203,8 @@ artefact identities when adopting it (ADR 0006).
 
 ## Consuming and pinning
 
-Consumers install the pure-Python distribution `scpn-reactor-kernels` (no
-release is published yet; install from a repository checkout) and record
+Consumers install the pure-Python distribution `scpn-reactor-kernels` from a
+release tag or a pinned commit (it is not on PyPI yet) and record
 `{distribution, version, inventory_sha256}` of the generated
 [`kernel-inventory.json`](kernel-inventory.json) in their own manifests.
 The inventory is derived from the kernel manifest
