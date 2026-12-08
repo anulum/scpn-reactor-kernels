@@ -12,6 +12,15 @@ SCPN Reactor Kernels — CHANGELOG
 
 ## [Unreleased]
 
+### Added
+
+- The Zenodo archive of release 3.0.0 in the README and the citation file:
+  a DOI badge for the concept DOI `10.5281/zenodo.24963910`, a citation paragraph naming
+  the concept and version DOIs, and both DOIs in `CITATION.cff` (`doi` holds
+  the concept DOI, as in the group's cores).
+- The OpenSSF Scorecard badge, now that the Scorecard workflow publishes its
+  result.
+
 ## [3.0.0] - 2026-12-08
 
 ### Fixed

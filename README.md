@@ -15,6 +15,8 @@ SCPN Reactor Kernels — README
 [![Pre-commit](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/pre-commit.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/pre-commit.yml)
 [![Security audit](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/security-audit.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/security-audit.yml)
 [![Docs](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/docs.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/scpn-reactor-kernels/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/scpn-reactor-kernels)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24963910.svg)](https://doi.org/10.5281/zenodo.24963910)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20Reactor%20Kernels%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
@@ -423,8 +425,11 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 3.0.0
-is the first release; its archive DOI is added here once Zenodo has issued it.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Every release
+is archived on Zenodo under the concept DOI
+[10.5281/zenodo.24963910](https://doi.org/10.5281/zenodo.24963910), which always
+resolves to the latest version. The source archive of version 3.0.0 has the
+version DOI [10.5281/zenodo.24963911](https://doi.org/10.5281/zenodo.24963911).
 
 <p align="center">
   <a href="https://www.anulum.li">

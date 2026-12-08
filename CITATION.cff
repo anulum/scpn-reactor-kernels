@@ -7,9 +7,17 @@
 # SCPN Reactor Kernels — citation metadata
 cff-version: 1.2.0
 message: >-
-  If you reference this repository, cite it as below. Version 3.0.0 is the
-  first release; its archive DOI is added here once Zenodo has issued it.
+  If you reference this repository, cite it as below. The concept DOI
+  resolves to the latest archived version; the version DOI names one release.
 type: software
+doi: "10.5281/zenodo.24963910"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24963910"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24963911"
+    description: "Version 3.0.0 DOI"
 title: SCPN Reactor Kernels
 abstract: >-
   Shared physics and geometry kernel library of the SCPN Reactor Systems
