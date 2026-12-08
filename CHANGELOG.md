@@ -14,6 +14,10 @@ SCPN Reactor Kernels — CHANGELOG
 
 ### Changed
 
+- The brand marks are those of the owner's 2026-12-08 brand kit: their
+  metadata is the shared house set (title, author, description, copyright
+  and licence, and the kit's name) instead of the editing tool's entries;
+  the image data is unchanged, and every digest pin follows the new bytes.
 - The XMP sidecar of the README artwork (`docs/assets/repo_header.xmp`)
   drops one subject entry and the source digests of the private master
   illustration and emblem; it keeps the title, the description, the

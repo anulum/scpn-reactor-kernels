@@ -37,43 +37,43 @@ MARKS: dict[str, str] = {
         "fe4b3b24226e87045d4aac09284f30ee8a83bd95f9af0509272a063e284067d3"
     ),
     "docs/assets/fortis_studio_logo.jpg": (
-        "844c5d764c8ad0a030e8f7b83c7e878bb4ebec42ea6e40223f65f344769568c0"
+        "2ca030309b1c4a8dafcf0cf9de57d2b44fa6ff7725aa915ddb1bdd4718dc9b06"
     ),
     "docs/assets/brand/PROTOSCIENCE.svg": (
         "4e9ce3e8daad06abfd40adaacf6cc1eb0fb9d5de54ce870f6811716f6cba4763"
     ),
     "docs/assets/brand/PROTOSCIENCE_transparent.png": (
-        "b92ca43e3d9efb4450404700bab83d98d32dcaf1bd29cafead7c609f9ef5df2f"
+        "fecb8c1947c3a766bd444aea120eef3fd86e28d9244943f843d935b727df1e79"
     ),
     "docs/assets/brand/anulum_aaa.svg": (
         "350b0de8ade43bc49fcc36a3970f9fc6bbcc0e4f263f379d660f88e31cb30115"
     ),
     "docs/assets/brand/anulum_aaa_transparent.png": (
-        "ff8aed2b25fc66a5f8092df7d7580a9e298c82d0f65716b81c852a1eed3a4e5e"
+        "2efb1126ed18f5999da8efc4863fd1acc56fe5cdebf809d398887066e7ad39fd"
     ),
     "docs/assets/brand/SCPN-RS_emblem_color.svg": (
         "32a720d690d983f2d62cb99d881201fed15fbfabbeba3b6f7062ca1089b09f0b"
     ),
     "docs/assets/brand/SCPN-RS_emblem_color_2048.png": (
-        "3c0c4830645783355c9da10bc2bf874ce595df002a0f466f48c0559449c1a4f4"
+        "94a1ea7c3dc364de65b3adc24906515cf3e85379b684cc49e5e1e252a20acae9"
     ),
     "docs/assets/brand/SCPN-RS_emblem_white.svg": (
         "a90502c2332fa5fa1e0e792195ed73c711b2f9c1177880ffdb89912dfa4a88aa"
     ),
     "docs/assets/brand/SCPN-RS_emblem_white_2048.png": (
-        "eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596"
+        "7154c7611b6dc4a5b47a47dbb4f57e98b59a64e6a143f603de5b8c347b743f9d"
     ),
     "docs/assets/brand/SCPN-RS_logo_color.svg": (
         "52852b37dc8269b6d987ed092b9af20cf8760da7a7d16c07d9172b7fed1bea10"
     ),
     "docs/assets/brand/SCPN-RS_logo_color_2048.png": (
-        "44d2b7d66488b4230fe8603e0d63113902bcbb934f6804be127912464d3e15e9"
+        "8fb527ccf2687acfdf2247e4e034e2aa5ab0229325ae8372c17c537cf093c994"
     ),
     "docs/assets/brand/SCPN-RS_logo_white.svg": (
         "12f42e23df1495e6f9cedd4d72ea38646609b57e105dd98c1699d39fbdba1118"
     ),
     "docs/assets/brand/SCPN-RS_logo_white_2048.png": (
-        "45cd2e1e164e7d1f9caf0bdfbaa6fa8b2bedf384f58009adcee199460bf391e0"
+        "1a7ade1c4139343c9e48cac8760534e07ebe5ef6aa41272e935991fda63943b1"
     ),
 }
 
