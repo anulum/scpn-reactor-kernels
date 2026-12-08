@@ -12,6 +12,13 @@ SCPN Reactor Kernels — CHANGELOG
 
 ## [Unreleased]
 
+### Changed
+
+- The XMP sidecar of the README artwork (`docs/assets/repo_header.xmp`)
+  drops one subject entry and the source digests of the private master
+  illustration and emblem; it keeps the title, the description, the
+  remaining subjects, the image digest, the type and the format.
+
 ### Added
 
 - The Zenodo archive of release 3.0.0 in the README and the citation file:

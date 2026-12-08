@@ -26,11 +26,9 @@ SCPN-REACTOR-KERNELS — README illustration metadata
           <rdf:li>SCPN-REACTOR-KERNELS</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>shared kernel library</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:310511fe9062b5e7d16347b1495a64ce27607d2484be0043279eaf050192fad0</dc:identifier>
-      <dc:source>Original illustration urn:sha256:2e964f76619e2b3daefe2dac63245121da5613fc5d8154b4ab5be6804df1dbe7. Official color emblem urn:sha256:3c0c4830645783355c9da10bc2bf874ce595df002a0f466f48c0559449c1a4f4.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
