@@ -30,3 +30,22 @@ SPDX-FileCopyrightText = [
     "Code 2020-2026 Miroslav Šotek. All rights reserved.",
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Owner-supplied brand marks, copied unchanged from the owner's brand kit.
+[[annotations]]
+path = [
+    "docs/assets/brand/**",
+    "docs/assets/protoscience_logo.png",
+    "docs/assets/anulum_logo.png",
+    "docs/assets/fortis_studio_logo.jpg",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "1998-2026 Miroslav Šotek <protoscience@anulum.li>"
+SPDX-License-Identifier = "LicenseRef-Owner-Supplied-Emblem"
+
+# The README illustration carries the group emblem.
+[[annotations]]
+path = "docs/assets/repo_header.png"
+precedence = "override"
+SPDX-FileCopyrightText = "2020-2026 Miroslav Šotek <protoscience@anulum.li>"
+SPDX-License-Identifier = "AGPL-3.0-or-later AND LicenseRef-Owner-Supplied-Emblem"

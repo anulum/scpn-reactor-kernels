@@ -12,6 +12,8 @@ SCPN Reactor Kernels — CHANGELOG
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-08
+
 ### Fixed
 
 - `require_segments`, `require_circle_points` and `require_rings` refuse a
@@ -23,6 +25,18 @@ SCPN Reactor Kernels — CHANGELOG
 
 ### Changed
 
+- The README opens with the group's illustrated header image, described by
+  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
+  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
+  logos. The owner's brand marks are in `docs/assets/brand/` under
+  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
+  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
+  writes `repo_header.png`.
+- The development and audit tools move to cyclonedx-bom 9.0.2, ruff 0.17.6,
+  pytest 9.2.0, coverage 7.18.0, PyYAML 6.0.4 and types-PyYAML
+  6.0.12.20261206, with every lock regenerated; the code-scanning, Scorecard
+  and Go set-up actions and the reuse and typos hooks move to their newest
+  releases, and the Scorecard workflow publishes its result.
 - Install every CI dependency from hash-locked requirement sets with
   `--require-hashes`: the development toolchain, the CAD extra, the audit
   and inventory tools. `make lock` regenerates the sets; the package itself
@@ -53,6 +67,14 @@ SCPN Reactor Kernels — CHANGELOG
 
 ### Added
 
+- Installation and quick-start sections in the README; a test runs the
+  example, compares its output with the README text, checks that every
+  install command names the tag of the declared version and that the
+  hash-locked install builds without build isolation after the build lock.
+- README badge block for the evidence this repository has earned: the CI,
+  CodeQL, pre-commit, security-audit and docs workflows on `main`, the
+  AGPL-3.0-or-later licence, the commercial licence route and GitHub
+  Sponsors, bound by a contract test; unearned services stay forbidden.
 - Aiming a body, and placing it on a sphere (`geometry_placement`,
   `cad_placement`, ADR 0017 and ADR 0018). Until now there was **no
   rotation anywhere in this library**: a body could be moved off the axis

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+SCPN-REACTOR-KERNELS — README illustration metadata
+-->
+<x:xmpmeta xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:x="adobe:ns:meta/">
+  <rdf:RDF>
+    <rdf:Description rdf:about="">
+      <dc:title>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">SCPN-REACTOR-KERNELS — technical illustration</rdf:li>
+        </rdf:Alt>
+      </dc:title>
+      <dc:description>
+        <rdf:Alt>
+          <rdf:li xml:lang="x-default">A single geometry becomes a mesh and a field shared by two consumers.</rdf:li>
+        </rdf:Alt>
+      </dc:description>
+      <dc:subject>
+        <rdf:Bag>
+          <rdf:li>SCPN-REACTOR-KERNELS</rdf:li>
+          <rdf:li>SCPN Reactor Systems</rdf:li>
+          <rdf:li>shared kernel library</rdf:li>
+          <rdf:li>AI-generated scientific illustration</rdf:li>
+        </rdf:Bag>
+      </dc:subject>
+      <dc:identifier>urn:sha256:310511fe9062b5e7d16347b1495a64ce27607d2484be0043279eaf050192fad0</dc:identifier>
+      <dc:source>Original illustration urn:sha256:2e964f76619e2b3daefe2dac63245121da5613fc5d8154b4ab5be6804df1dbe7. Official color emblem urn:sha256:3c0c4830645783355c9da10bc2bf874ce595df002a0f466f48c0559449c1a4f4.</dc:source>
+      <dc:type>Illustration</dc:type>
+      <dc:format>image/png</dc:format>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>

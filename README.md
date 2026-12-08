@@ -10,6 +10,18 @@ SCPN Reactor Kernels — README
 
 # SCPN Reactor Kernels
 
+[![CI](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/codeql.yml)
+[![Pre-commit](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/pre-commit.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/pre-commit.yml)
+[![Security audit](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/security-audit.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/security-audit.yml)
+[![Docs](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-reactor-kernels/actions/workflows/docs.yml)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
+[![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20Reactor%20Kernels%20Commercial%20License)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
+
+![A single geometry becomes a mesh and a field shared by two consumers.](docs/assets/repo_header.png)
+
 Shared physics and geometry kernel library of the SCPN Reactor Systems
 Research Group. The device-family repositories of the group (twenty
 reactor concepts from tokamaks to fusion–fission hybrids) need the same
@@ -281,6 +293,70 @@ not correctly rounded; their accuracy is the measured bound recorded in
 | `tests/` | statement- and branch-complete tests for `src/` and `tools/`, native parity tests |
 | `.github/workflows/` | read-only CI definitions (no publication) |
 
+## Installation
+
+The package needs Python 3.12 or later. It is installed from this
+repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-reactor-kernels @ git+https://github.com/anulum/scpn-reactor-kernels.git@v3.0.0"
+```
+
+The optional CAD back-end (B-rep geometry and STEP export) is the `cad`
+extra; it also needs the host's OpenGL utility library (`libglu1-mesa` on
+Debian and Ubuntu):
+
+```bash
+python -m pip install "scpn-reactor-kernels[cad] @ git+https://github.com/anulum/scpn-reactor-kernels.git@v3.0.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and the package is then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v3.0.0 https://github.com/anulum/scpn-reactor-kernels.git
+cd scpn-reactor-kernels
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Tessellate a chamber wall as an annular tube (inner radius 0.10 m, outer
+radius 0.11 m, height 1.6 m, 64 segments), validate it as a closed,
+consistently oriented mesh, and read its canonical digest and its signed
+volume, which the polygonal cross-section keeps slightly below the exact
+annulus.
+
+```python
+from scpn_reactor_kernels import TriangleMesh, annular_tube
+
+vertices, faces = annular_tube(0.10, 0.11, 0.0, 1.6, segments=64)
+wall = TriangleMesh(
+    name="chamber_wall",
+    role="structure",
+    material_identifier="steel",
+    vertices=vertices,
+    faces=faces,
+)
+print(wall.digest_sha256())
+print(f"wall volume {wall.signed_volume_m3():.6f} m3")
+```
+
+It prints the mesh digest and the volume:
+
+```text
+400417f300082b34ba99f96088fce3e83ef244375f7c900a9d1d3bd41fb2b69f
+wall volume 0.010539 m3
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The boundary and the position of this library in the SCPN ecosystem are
@@ -346,8 +422,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 3.0.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

@@ -11,12 +11,12 @@
 # them with --require-hashes. Runtime and optional CAD dependencies stay
 # declared in pyproject.toml.
 pre-commit==4.7.0
-ruff==0.17.3
+ruff==0.17.6
 mypy==2.4.1
-pytest==9.1.1
+pytest==9.2.0
 pytest-cov==7.1.0
-coverage==7.17.0
+coverage==7.18.0
 reuse==6.3.0
-PyYAML==6.0.3
-types-PyYAML==6.0.12.20261113
+PyYAML==6.0.4
+types-PyYAML==6.0.12.20261206
 maturin==1.16.0

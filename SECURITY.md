@@ -14,8 +14,8 @@ SCPN Reactor Kernels — SECURITY
 
 | State | Supported |
 |---|---|
-| Local `main` at current tip | yes — the only supported state |
-| Any released version | none exists |
+| `main` at its current tip | yes |
+| 3.0.0, the latest release | yes |
 
 The executable surface is the pure-Python kernel library under `src/`, the
 optional native extension built from `rust/`, the benchmarks, and the

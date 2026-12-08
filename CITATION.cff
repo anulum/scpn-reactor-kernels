@@ -7,8 +7,8 @@
 # SCPN Reactor Kernels — citation metadata
 cff-version: 1.2.0
 message: >-
-  If you reference this repository, cite it as below. No release, version,
-  or DOI exists yet; cite the repository state you inspected.
+  If you reference this repository, cite it as below. Version 3.0.0 is the
+  first release; its archive DOI is added here once Zenodo has issued it.
 type: software
 title: SCPN Reactor Kernels
 abstract: >-
@@ -24,6 +24,8 @@ authors:
     orcid: https://orcid.org/0009-0009-3560-0851
     affiliation: ANULUM, Marbach SG, Switzerland
 license: AGPL-3.0-or-later
+version: "3.0.0"
+date-released: "2026-12-08"
 contact:
   - email: protoscience@anulum.li
     family-names: Šotek
