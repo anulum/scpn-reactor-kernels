@@ -16,6 +16,11 @@ SCPN Reactor Kernels — CHANGELOG
 
 ### Fixed
 
+- The archive description (`.zenodo.json`), the citation abstract and the
+  README overview state what the library implements: no numerical integrator
+  yet, and native counterparts for the geometry and numerics kernels except
+  the file exports, none for the CAD adapters.
+
 - The README's section on consuming the library names a release tag or a
   pinned commit as the install source; it no longer says that no release
   exists.

@@ -48,7 +48,8 @@ evidence: `VALIDATION.md#geometry-kernels`) —
 and the numerics kernels — a vendored deterministic natural logarithm,
 exponential and real power with refused, never clamped, domains (ADR 0003,
 evidence: `VALIDATION.md#numerics-kernels`) — each with native kernels
-proven bit-exact against the Python floor. The claim inventory is empty
+proven bit-exact against the Python floor, except the file exports, which
+have no native counterpart. The claim inventory is empty
 and verified by the domain validator.
 
 ## Why a kernel library
