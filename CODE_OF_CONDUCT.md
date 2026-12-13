@@ -31,7 +31,7 @@ scientific or engineering results.
 
 ## Reporting and enforcement
 
-Report concerns privately to protoscience@anulum.li. Reports are handled by
+Report concerns privately to <protoscience@anulum.li>. Reports are handled by
 the owner in confidence. Consequences scale from a private warning to
 permanent exclusion from participation. Reporters acting in good faith will
 not face retaliation.

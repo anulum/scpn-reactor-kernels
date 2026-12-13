@@ -10,7 +10,7 @@ SCPN Reactor Kernels — NOTICE
 
 # Notice
 
-**SCPN Reactor Kernels**
+## SCPN Reactor Kernels
 
 - © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
 - © Code 2020–2026 Miroslav Šotek. All rights reserved.
@@ -21,7 +21,7 @@ SCPN Reactor Kernels — NOTICE
 The repository is licensed under **AGPL-3.0-or-later** (text in
 [`LICENSES/AGPL-3.0-or-later.txt`](LICENSES/AGPL-3.0-or-later.txt) and
 [`LICENSE`](LICENSE)). A **commercial licence** is available for uses
-incompatible with the AGPL; contact protoscience@anulum.li.
+incompatible with the AGPL; contact <protoscience@anulum.li>.
 
 Machine-readable licensing metadata follows REUSE 3.x; see
 [`REUSE.toml`](REUSE.toml).

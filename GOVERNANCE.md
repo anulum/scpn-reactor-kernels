@@ -48,7 +48,7 @@ This repository never redefines its own boundary unilaterally.
 ## Roles
 
 | Role | Holder | Authority |
-|---|---|---|
+| --- | --- | --- |
 | Owner | Miroslav Šotek | all final decisions, all outward actions |
 | Steward | SCPN Reactor Systems Research Group | portfolio boundaries, cross-project contracts |
 | Maintainers | per `.github/CODEOWNERS` | review of changes within the boundary |

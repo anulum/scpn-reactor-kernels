@@ -13,7 +13,7 @@ SCPN Reactor Kernels — SECURITY
 ## Supported states
 
 | State | Supported |
-|---|---|
+| --- | --- |
 | `main` at its current tip | yes |
 | 3.0.0, the latest release | yes |
 
@@ -24,7 +24,7 @@ no solver, no controller, and no hardware path.
 
 ## Reporting a vulnerability
 
-Report privately to **protoscience@anulum.li**. Do not open public reports.
+Report privately to **<protoscience@anulum.li>**. Do not open public reports.
 Include the affected file, a reproduction, and the impact you see. You will
 receive an acknowledgement, and coordinated disclosure will be agreed before
 any public statement. Good-faith research within this scope is welcome.

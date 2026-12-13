@@ -21,6 +21,10 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Harden the runner (audit egress)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -38,7 +42,8 @@ jobs:
       - name: CAD benchmark smoke (every operation must be measured)
         run: |
           python benchmarks/cad.py --warmup 1 --repeats 2 --label ci-smoke --output "$RUNNER_TEMP"
-          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/cad.ci-smoke.json')); assert all(r['status']=='measured' for r in d['results']), d['results']"
+          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/cad.ci-smoke.json')); \
+          assert all(r['status']=='measured' for r in d['results']), d['results']"
   rust:
     name: Native kernels, parity and benchmark smoke
     runs-on: ubuntu-latest
@@ -46,6 +51,10 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Harden the runner (audit egress)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -72,6 +81,9 @@ jobs:
           python benchmarks/geometry_tessellation.py --segments 64 --warmup 1 --repeats 3 --label ci-smoke --output "$RUNNER_TEMP"
           python benchmarks/transcendental.py --points 1000 --warmup 1 --repeats 3 --label ci-smoke --output "$RUNNER_TEMP"
           python benchmarks/bessel.py --points 1000 --warmup 1 --repeats 3 --label ci-smoke --output "$RUNNER_TEMP"
-          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/bessel.ci-smoke.json')); assert all(r['status']=='measured' for r in d['results']), d['results']"
-          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/geometry_tessellation.ci-smoke.json')); assert all(r['status']=='measured' for r in d['results']), d['results']"
-          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/transcendental.ci-smoke.json')); assert all(r['status']=='measured' for r in d['results']), d['results']"
+          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/bessel.ci-smoke.json')); \
+          assert all(r['status']=='measured' for r in d['results']), d['results']"
+          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/geometry_tessellation.ci-smoke.json')); \
+          assert all(r['status']=='measured' for r in d['results']), d['results']"
+          python -c "import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/transcendental.ci-smoke.json')); \
+          assert all(r['status']=='measured' for r in d['results']), d['results']"

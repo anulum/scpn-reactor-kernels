@@ -282,7 +282,7 @@ not correctly rounded; their accuracy is the measured bound recorded in
 ## Repository layout
 
 | Path | Role |
-|---|---|
+| --- | --- |
 | `kernels-domain.json` | portable source of library identity, kernel inventory and consumers |
 | `kernel-inventory.json` | generated inventory of the implemented kernels (drift-checked) |
 | `src/scpn_reactor_kernels/geometry/` | deterministic unit circle, mesh contract, primitives, STL/GLB exports |
@@ -414,7 +414,7 @@ passes the full gate sequence); decisions follow
 ## Security
 
 See [`SECURITY.md`](SECURITY.md) for the supported states and the private
-reporting route (protoscience@anulum.li).
+reporting route (<protoscience@anulum.li>).
 
 ## Licensing
 

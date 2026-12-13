@@ -51,10 +51,9 @@ overheads differ; the ratio does not compare identical work. Synthetic
 body dimensions establish no real-device or physical calibration claim.
 
 | Backend | P50 µs/face | P95 µs/face | P99 µs/face | mean µs/face | throughput faces/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` | 15.861 | 20.754 | 22.973 | 16.231 | 63047 | measured |
 | `rust_native` | 0.244 | 0.311 | 0.396 | 0.248 | 4099562 | measured |
-
 
 The first full pass exhausted a 180 CPU-second allowance. A complete
 successor finished with a 420 CPU-second and 540 wall-second bound, 3 GiB
@@ -81,7 +80,7 @@ conversions of every element (the series cost proper is not isolated by
 this benchmark and is well below the row's figure).
 
 | Backend | P50 ns/eval | P95 ns/eval | P99 ns/eval | mean ns/eval | throughput eval/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API, always available) | 649.3 | 675.9 | 685.6 | 648.9 | 1540210 | measured |
 | `rust_native` (optional build: `rust/`, maturin, stream bindings) | 180.2 | 260.2 | 260.5 | 193.5 | 5550552 | measured |
 
@@ -104,7 +103,7 @@ Python floor row calls the public scalar functions; the native row calls the
 stream bindings once per kernel and pass (conversions included).
 
 | Backend | P50 ns/eval | P95 ns/eval | P99 ns/eval | mean ns/eval | throughput eval/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API, always available) | 2214.2 | 2526.6 | 2558.0 | 2222.8 | 451623 | measured |
 | `rust_native` (optional build: `rust/`, maturin, stream bindings) | 159.3 | 189.2 | 192.3 | 157.7 | 6276717 | measured |
 
@@ -168,7 +167,7 @@ throughput remain in the artefact. Other benchmark artefacts retain their
 original source and compiled-image provenance.
 
 | Operation | Backend | P50 ms | P95 ms | P99 ms | mean ms | operations/s | status |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `brep_build_and_manifest` | `cadquery_ocp` | 16.840 | 19.241 | 19.241 | 17.289 | 59.384 | measured |
 | `step_export_normalised` | `cadquery_ocp` | 7.478 | 9.491 | 9.491 | 7.649 | 133.720 | measured |
 | `facet_two_bodies` | `cadquery_ocp` | 62.956 | 123.843 | 123.843 | 73.815 | 15.884 | measured |

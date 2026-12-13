@@ -16,7 +16,7 @@ followed by the evidence record of each implemented kernel group.
 ## Local gates
 
 | Gate | Command | Scope |
-|---|---|---|
+| --- | --- | --- |
 | Lint | `ruff check .` | all Python under `src/`, `tools/`, `tests/` and `benchmarks/` |
 | Format | `ruff format --check .` | same scope |
 | Typing | `mypy --strict src tools tests benchmarks` | zero errors, strict mode |
@@ -42,7 +42,7 @@ the versioned inventory `.github/workflow-inventory.json`, which the
 workflow-modularity guard verifies locally and in hosted CI.
 
 | Workflow | Purpose |
-|---|---|
+| --- | --- |
 | `ci.yml` | coordinator and stable required gate |
 | `reusable-static-policy.yml` | lint, format, typing, kernel manifest and inventory policy, workflow guard |
 | `reusable-tests.yml` | tests with complete statement and branch coverage; native crate gates, parity and benchmark smoke |
@@ -268,7 +268,6 @@ Design record: `docs/adr/0013-spherical-bodies.md`.
 - Fail-closed refusal of a ring count below two, of a non-finite centre,
   and of radii that do not nest, each naming its field.
 
-
 ## Numerics kernels
 
 Evidence record of the `numerics` kernel group (`computational_prototype`;
@@ -420,6 +419,7 @@ both internal and output units M; changing provenance alone cannot repair an
 old file. Native unit-aware import is the regression oracle. STEP digests
 change and affected downstream artefact identities must be regenerated under
 the consumer's actual pin. Maturity remains `computational_prototype`.
+
 - **Placement** (`placement.py`): a translated body carries the analytic
   closed forms of its source unchanged and its own measured volume and
   area stay within `1e-9` relative of them; the bounding box shifts by
@@ -619,7 +619,7 @@ independent probe of the public constructor accepted four records that
 describe nothing:
 
 | Record | Why it was admitted |
-|---|---|
+| --- | --- |
 | `volume_relative_error = nan` | a NaN compares `False` against a bound and against its negation |
 | `volume_relative_error = -1.0` | a negative magnitude passes any *must not exceed* test |
 | `faceted_volume_deficit_bound = nan` beside a deficit of `1e100` | the bound itself was never checked |
@@ -658,7 +658,7 @@ Measured, rather than assumed:
   the values the record's own measures give, bit for bit:
 
   | Body | volume error | area error | deficit | mesh difference |
-  |---|---|---|---|---|
+  | --- | --- | --- | --- | --- |
   | cylinder | `0.0` | `0.0` | `1.986277073990545e-4` | `1.406979256978618e-3` |
   | tube | `1.533832311662575e-16` | `0.0` | `9.23432639085042e-5` | `1.513263700469106e-3` |
   | prism | `2.509727251123853e-16` | `1.1800839972631342e-16` | `-1.2548636255619264e-16` | `0.0` |
@@ -696,7 +696,7 @@ What it did, measured against the exact rational value of the same
 meshes:
 
 | Case | Previous relative error |
-|---|---|
+| --- | --- |
 | unit tetrahedron at the origin | `5.55e-17` |
 | the same at `(1e8, 1e8, 1e8)` | `2.00e8` — returned `33333333.333333332` |
 | the same at `(-1e8, 1e8, -1e8)` | returned **exactly zero** |
@@ -763,7 +763,7 @@ Measured, rather than assumed:
 Compatibility, before and after:
 
 | Consumer surface | Before | After |
-|---|---|---|
+| --- | --- | --- |
 | canonical mesh bytes and digest | vertices and faces only | unchanged |
 | body volume of a consuming family's five bodies | — | moves by `6.5e-16` to `2.9e-14` relative |
 | that family's two device-state record digests | — | both change |
@@ -793,7 +793,7 @@ What the previous form did, with the boundaries bisected rather than
 estimated:
 
 | | Previous | Now |
-|---|---|---|
+| --- | --- | --- |
 | smallest scale with a correct area | `9.543299509722758e-79` | `2.222758749485082e-162` (tested face-area cutoff) |
 | largest scale with a correct area | `8.798296151866603e+76` | `8.716619296087305e+153` |
 | at a scale of `1e100` | area `inf`, exact `2.37e200` | correct |
@@ -875,7 +875,7 @@ feature. Measured on the fixture bodies, whose finest wall is one
 centimetre:
 
 | Offset from the origin | Worst relative facet-area error | Collapsed facets |
-|---|---|---|
+| --- | --- | --- |
 | 0 m | `7.17e-7` | 0 |
 | 100 m | `1.03e-3` | 0 |
 | 10 km | `1.16e-1` | 0 |
@@ -934,7 +934,7 @@ at every offset measured. Evidence:
 ### Boundaries, bisected rather than estimated
 
 | | Largest accepted | Smallest refused |
-|---|---|---|
+| --- | --- | --- |
 | offset of a one-metre tetrahedron | `16484177.499999998` | `16484177.5` |
 | offset of the fixture bodies | `63.99925751495179` | `63.9992575149518` |
 | coordinate magnitude | `3.4028234663852886e+38` | the next double above |
@@ -1011,7 +1011,7 @@ differently, or not at all. Reproducer:
 `evidence/claude_k06/k06_reproducer.py`.
 
 | Malformed row | Construction | Where it actually failed |
-|---|---|---|
+| --- | --- | --- |
 | vertex of four coordinates | **accepted** | `struct.error` in canonical bytes, digest, GLB and the summary record |
 | vertex of two coordinates | `IndexError: tuple index out of range` | inside the face measure |
 | coordinate that is a string | `TypeError: must be real number, not str` | inside `math.isfinite` |
@@ -1053,7 +1053,7 @@ coordinates gives the same canonical bytes as the reference.
 asked the same malformed questions.
 
 | Input | Native, before | Native, now | Python |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | stream not a multiple of three | refused | refused | refused |
 | index out of range | refused | refused | refused |
 | fractional index | refused, not coerced | refused, not coerced | refused, not coerced |
@@ -1103,7 +1103,6 @@ manifest records retain their old versions and source commits: none has been
 silently migrated. Adopting consumers must regenerate measure-bearing digests,
 run native/analytic checks and obtain fresh receiver acceptance. This local
 version change is not a release or publication receipt.
-
 
 ### Exact neighbour regression and additional constructor refusal
 

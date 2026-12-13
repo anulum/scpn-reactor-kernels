@@ -19,7 +19,7 @@ revisited whenever a new kernel group or a new consumer contract is added.
 ## Assets
 
 | Asset | Why it matters |
-|---|---|
+| --- | --- |
 | Kernel implementations (`src/`, `rust/`) | twenty device repositories will compute from them; a silent numerical error propagates to every consumer |
 | `kernels-domain.json` | the inventory consumers pin by digest; must never overstate maturity or sources |
 | `kernel-inventory.json` | public truthfulness of the implemented kernel set |
@@ -47,7 +47,7 @@ revisited whenever a new kernel group or a new consumer contract is added.
 ## Misuse paths and mitigations
 
 | Misuse path | Mitigation |
-|---|---|
+| --- | --- |
 | Feeding a kernel an input outside its validity range and using the result | every kernel refuses non-finite and out-of-range inputs with a named error; ranges are declared in the docstring and the manifest |
 | Silent unit errors | SI units in field names; explicit metre STEP export and declared-file-unit conversion to metres before meshing; unit-aware physical dimension and volume regressions |
 | A native kernel diverging from the floor | parity tests by float64 bit pattern in the hosted `rust` job and locally; identical operation order is a review requirement |

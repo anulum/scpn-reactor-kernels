@@ -14,6 +14,13 @@ SCPN Reactor Kernels — CHANGELOG
 
 ### Changed
 
+- Workflow commands longer than the YAML line limit are split with a line
+  continuation; what runs is unchanged.
+- Markdown and TOML files follow the new linters: table separator rows carry
+  spaces; e-mail addresses are autolinked; the NOTICE title is a heading;
+  repeated `Added` and `Changed` and `Fixed` lists within a release section are
+  one list (no entry changed); TOML comments are aligned (`pyproject.toml`; the
+  data are unchanged).
 - The brand marks are those of the owner's 2026-12-08 brand kit: their
   metadata is the shared house set (title, author, description, copyright
   and licence, and the kit's name) instead of the editing tool's entries;
@@ -25,6 +32,15 @@ SCPN Reactor Kernels — CHANGELOG
 
 ### Added
 
+- Supply-chain and CI hardening: every workflow job starts with the pinned
+  egress-hardening step; the security audit scans every requirements lock
+  with osv-scanner and runs the repository's own Semgrep rules
+  (`.semgrep.yml`) in a digest-pinned container without network; pull
+  requests get a dependency review. `tests/test_ci_hardening.py` keeps the
+  arrangement in place.
+- Lint hooks for YAML (yamllint), Markdown (markdownlint-cli2) and TOML
+  (taplo), and a conventional-commit form check at commit-msg beside the
+  trailer check.
 - `SECURITY-INSIGHTS.yml`, an OpenSSF Security Insights 2.2.0 document of the
   reporting route, the owner, the licence, the linked policies, the security
   tools the workflows run and the release distribution points, and
@@ -57,153 +73,6 @@ SCPN Reactor Kernels — CHANGELOG
   `circle_points` or `sphere_profile` with a bare `TypeError`, contrary to
   their documented errors. Any type implementing the integer protocol is
   still accepted and returned as `int`.
-
-### Changed
-
-- The README opens with the group's illustrated header image, described by
-  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
-  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
-  logos. The owner's brand marks are in `docs/assets/brand/` under
-  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
-  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
-  writes `repo_header.png`.
-- The development and audit tools move to cyclonedx-bom 9.0.2, ruff 0.17.6,
-  pytest 9.2.0, coverage 7.18.0, PyYAML 6.0.4 and types-PyYAML
-  6.0.12.20261206, with every lock regenerated; the code-scanning, Scorecard
-  and Go set-up actions and the reuse and typos hooks move to their newest
-  releases, and the Scorecard workflow publishes its result.
-- Install every CI dependency from hash-locked requirement sets with
-  `--require-hashes`: the development toolchain, the CAD extra, the audit
-  and inventory tools. `make lock` regenerates the sets; the package itself
-  installs with `--no-deps`. Toolchain, action and interpreter pins move to
-  their newest releases.
-- Documentation validation recognises angle-enclosed Markdown destinations,
-  including paths with spaces and parentheses, and still refuses missing files.
-- Geometry and CAD documentation, native API descriptions, source metadata
-  and regression names consistently describe analytic meshes and B-rep CAD.
-  Numerical kernels, public symbols and machine contracts are unchanged;
-  the generated inventory records the updated source descriptions.
-
-- The CAD benchmark uses one catalogue for all eleven measured and
-  unavailable operation/backend rows. A missing optional backend during
-  measurement leaves its row unavailable while other operations continue.
-
-- Package and native distribution `3.0.0.dev0` correct the physical STEP
-  length-unit contract. B-rep values are metres; the writer now declares
-  internal and output units M rather than labelling those values as
-  millimetres. STEP bytes and their digests change. Unit-aware imports in
-  metres and millimetres preserve dimensions and physical volumes.
-- Volume meshing explicitly converts the declared STEP unit to metres
-  inside its owned Gmsh session, including when an earlier caller selected
-  millimetres. Equivalent M and MM files mesh in cubic metres. The
-  caller-session refusal and cleanup contract remains in force. Affected
-  consumers must regenerate their export and mesh identities when adopting
-  the new major version; existing immutable pins are preserved.
-
-### Added
-
-- Installation and quick-start sections in the README; a test runs the
-  example, compares its output with the README text, checks that every
-  install command names the tag of the declared version and that the
-  hash-locked install builds without build isolation after the build lock.
-- README badge block for the evidence this repository has earned: the CI,
-  CodeQL, pre-commit, security-audit and docs workflows on `main`, the
-  AGPL-3.0-or-later licence, the commercial licence route and GitHub
-  Sponsors, bound by a contract test; unearned services stay forbidden.
-- Aiming a body, and placing it on a sphere (`geometry_placement`,
-  `cad_placement`, ADR 0017 and ADR 0018). Until now there was **no
-  rotation anywhere in this library**: a body could be moved off the axis
-  but not turned, so every body stood parallel to the axis wherever it
-  was put. A machine whose bodies converge on a point could not be
-  modelled at all — one filed source prints thirty bodies on four
-  latitudes of a spherical chamber, at 20.1, 59.0, 121.0 and 159.9
-  degrees with five, ten, ten and five members, each pointing at the
-  centre.
-
-  **The rotation is built from two angles, never from a direction
-  vector**, and that choice was measured rather than argued. The textbook
-  minimal rotation from `z` to a unit vector divides by `1 + d_z`, which
-  loses every significant digit near the negative `z` axis even for a
-  perfect unit vector: one microradian short of half a turn it departs
-  from orthogonality by `3.6e-4`. The form used here has no such term and
-  departs by at most `4.440892098500626e-16` over two hundred thousand
-  angle pairs, the antipode included. A test computes both and asserts
-  the difference, so the reason cannot be lost.
-
-  Both entry points take circle points rather than angles, which keeps
-  the exactness where it exists: a ring with no twist returns the plain
-  circle bit for bit, and the reversals a sphere needs are sign changes
-  alone.
-
-  **The gate checks that a rotation is a rotation.** A scaling would
-  change every placed body's volume and a reflection its handedness — and
-  a reflection passes every orthonormality check, so only the determinant
-  catches it. Both are asserted.
-
-  The roll about the aimed axis is a convention, not a consequence, and
-  the record says so: a direction fixes two of three degrees of freedom.
-
-  CAD is handed the same rotation, not a second one. The frame the
-  B-rep back-end builds from it departs by at most
-  `1.1102230246251565e-16` in any component, and its measures of the
-  thirty placed solids depart from the analytic forms by at most
-  `4.0e-16` relative. For analytic meshes the corresponding drift over the same
-  thirty placements is `5.1e-14` in volume and `1.0e-15` in area.
-
-- Sine and cosine of an angle a source prints (`geometry_unit_circle`,
-  ADR 0016). Every angle this library had needed was a rational multiple
-  of a turn, which `circle_points` reaches by integer arithmetic without
-  ever forming an angle. A filed source prints latitudes instead — one
-  device family's node set sits at 20.1, 43.4, 59.0, 80.1, 99.9, 121.0,
-  136.6 and 159.9 degrees — and none of those can be reached that way.
-
-  The new path reduces the angle against a three-word split of `pi/2` in
-  a fixed operation order and then evaluates **the same two polynomials**.
-  The domain is declared and refused at its edge: the quadrant index is
-  bounded at `2^21`, measured against the nearest indices at which either
-  reduction product stops being exact (5340355 and 4017387).
-
-  **The residue is not strictly bounded by `pi/4`, and the record says
-  so** rather than asserting a bound that does not hold. The quotient
-  picking the index is formed with a rounded `2/pi`, so the quarter turn
-  is passed by one unit in the last place at `pi/4` and by `3.9e-10` at
-  the top of the domain — where the result is still accurate to one unit
-  in the last place, measured.
-
-  `circle_points` stays the entry point for rings and tessellations, and
-  a test measures why the two are not interchangeable: for a
-  thirty-member ring only 4 of 30 points come out identical, and the
-  exact zeros and ones on the axes belong to the count-based path alone.
-
-  Native parity is bit-exact over a scan of the domain; agreement with
-  the platform library is `2.220446049250313e-16` at worst.
-
-- The rectangular prism (`geometry_primitives`, `cad_brep_solids`,
-  ADR 0015): the first body in this library that is **not a solid of
-  revolution**, and the first that is tessellated exactly rather than
-  approximated. It carries no segment count, because there is no
-  inscribed approximation to refine, and a test asserts that absence on
-  the signature itself.
-
-  Two module descriptions said every body here was a solid of revolution.
-  Both are corrected rather than quietly widened, because consuming
-  families word their non-claims around them.
-
-  **The evidence bounds could not be reused by analogy.** Measured over
-  nine prisms from 1 micrometre to 10 metres and aspect ratios to
-  1000:1, at every deflection the back-end accepts: the mesher returns
-  8 vertices and 12 triangles every time, no deflection changes any
-  measure, and the worst relative volume deviation is 2.581e-16 — falling
-  on either side of the analytic value. The chord bound `2 d / r` needs a
-  radius a prism has no such thing as, and supplying the half-width gives
-  eleven orders of slack; the polygon bound is 0.0997 against a measured
-  difference of exactly zero. So a body without curvature declares a
-  round-off tolerance of `1e-12` instead — four orders above the measured
-  ceiling, three orders below the curved bodies' measure tolerance — and
-  a caller states which regime a body is in by passing its smallest
-  circular radius or `None`.
-
-### Fixed
 
 - **A malformed mesh row is refused where it is given, not where it is
   eventually unpacked.** `TriangleMesh` checked that coordinates were
@@ -500,7 +369,71 @@ SCPN Reactor Kernels — CHANGELOG
   the volume equalling the difference of the two frustum stacks with a
   relative error of zero at sixteen rings.
 
+- Bounding box of a B-rep body (`cad/solids.py`): the kernel's optimal box
+  consults an attached triangulation by default, so once a body had been
+  faceted its recorded box became the box of the faceted approximation —
+  looser by the mesher's deflection — and every assembly manifest digest
+  taken after a faceting differed from one taken before, for the same
+  geometry and with nothing in the record saying why. The box is now taken
+  from the geometry alone, without the triangulation and without the shape
+  tolerance, so it is the exact box and does not depend on whether an
+  unrelated kernel has run over the body (regression test in
+  `tests/test_cad_solids.py`). Found while building the second CAD
+  device model, whose placement identities are read from these boxes.
+  Consumers that pin a manifest or model digest containing bounding boxes
+  re-pin it when they re-pin the library: this is a governed data change.
+
+- STEP export normalisation (`cad/step.py`): the OpenCASCADE writer wraps
+  long lines onto indented continuation lines at a column counted from the
+  pre-renumbering usage-occurrence identifier lengths, so once the
+  process-wide counter crossed a digit boundary the renumbered exports
+  still differed in their wrap positions (found with a six-body assembly
+  exported twice in one process). The normaliser now unfolds the writer's
+  continuation lines before renumbering; repeated exports of a six-body
+  assembly and an export after an in-process STEP import are byte-identical
+  (regression test in `tests/test_cad_step.py`).
+
 ### Changed
+
+- The README opens with the group's illustrated header image, described by
+  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
+  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
+  logos. The owner's brand marks are in `docs/assets/brand/` under
+  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
+  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
+  writes `repo_header.png`.
+- The development and audit tools move to cyclonedx-bom 9.0.2, ruff 0.17.6,
+  pytest 9.2.0, coverage 7.18.0, PyYAML 6.0.4 and types-PyYAML
+  6.0.12.20261206, with every lock regenerated; the code-scanning, Scorecard
+  and Go set-up actions and the reuse and typos hooks move to their newest
+  releases, and the Scorecard workflow publishes its result.
+- Install every CI dependency from hash-locked requirement sets with
+  `--require-hashes`: the development toolchain, the CAD extra, the audit
+  and inventory tools. `make lock` regenerates the sets; the package itself
+  installs with `--no-deps`. Toolchain, action and interpreter pins move to
+  their newest releases.
+- Documentation validation recognises angle-enclosed Markdown destinations,
+  including paths with spaces and parentheses, and still refuses missing files.
+- Geometry and CAD documentation, native API descriptions, source metadata
+  and regression names consistently describe analytic meshes and B-rep CAD.
+  Numerical kernels, public symbols and machine contracts are unchanged;
+  the generated inventory records the updated source descriptions.
+
+- The CAD benchmark uses one catalogue for all eleven measured and
+  unavailable operation/backend rows. A missing optional backend during
+  measurement leaves its row unavailable while other operations continue.
+
+- Package and native distribution `3.0.0.dev0` correct the physical STEP
+  length-unit contract. B-rep values are metres; the writer now declares
+  internal and output units M rather than labelling those values as
+  millimetres. STEP bytes and their digests change. Unit-aware imports in
+  metres and millimetres preserve dimensions and physical volumes.
+- Volume meshing explicitly converts the declared STEP unit to metres
+  inside its owned Gmsh session, including when an earlier caller selected
+  millimetres. Equivalent M and MM files mesh in cubic metres. The
+  caller-session refusal and cleanup contract remains in force. Affected
+  consumers must regenerate their export and mesh identities when adopting
+  the new major version; existing immutable pins are preserved.
 
 - Keep the optional CAD dependency on the newest compatible Trame 3 chain
   while `trame-vtk` requires `trame-client<4`; refresh Ruff, coverage,
@@ -512,7 +445,6 @@ SCPN Reactor Kernels — CHANGELOG
   and the tables in `docs/benchmarks.md` are refreshed rather than carried
   over. The tessellation pass is larger than the previous run by the shell,
   so the two are not comparable row by row, and the record says so.
-
 
 - CAD axial profile kernel `cad_profiles`
   (`src/scpn_reactor_kernels/cad/profiles.py`, ADR 0011): the CAD twin of
@@ -552,33 +484,136 @@ SCPN Reactor Kernels — CHANGELOG
   tessellates a varying body in the same pass. The kernel inventory gains the
   entry and its digest changes accordingly.
 
-### Fixed
+- Native surface documentation is now a compiler gate, not a habit: the crate
+  denies `missing_docs`, `missing_debug_implementations` and `unsafe_code`, and
+  denies rustdoc's broken and private intra-doc links and invalid Rust code
+  blocks. `cargo doc --no-deps` joins the local `rust` target and the hosted
+  `rust` job, so a public item that ships without documentation fails the build
+  rather than accumulating as debt for the next reader.
 
-- Bounding box of a B-rep body (`cad/solids.py`): the kernel's optimal box
-  consults an attached triangulation by default, so once a body had been
-  faceted its recorded box became the box of the faceted approximation —
-  looser by the mesher's deflection — and every assembly manifest digest
-  taken after a faceting differed from one taken before, for the same
-  geometry and with nothing in the record saying why. The box is now taken
-  from the geometry alone, without the triangulation and without the shape
-  tolerance, so it is the exact box and does not depend on whether an
-  unrelated kernel has run over the body (regression test in
-  `tests/test_cad_solids.py`). Found while building the second CAD
-  device model, whose placement identities are read from these boxes.
-  Consumers that pin a manifest or model digest containing bounding boxes
-  re-pin it when they re-pin the library: this is a governed data change.
-
-- STEP export normalisation (`cad/step.py`): the OpenCASCADE writer wraps
-  long lines onto indented continuation lines at a column counted from the
-  pre-renumbering usage-occurrence identifier lengths, so once the
-  process-wide counter crossed a digit boundary the renumbered exports
-  still differed in their wrap positions (found with a six-body assembly
-  exported twice in one process). The normaliser now unfolds the writer's
-  continuation lines before renumbering; repeated exports of a six-body
-  assembly and an export after an in-process STEP import are byte-identical
-  (regression test in `tests/test_cad_step.py`).
+- First consumer recorded (ADR 0004): SCPN-Z-PINCH-CORE pins the
+  distribution at `0.1.0.dev0` and the kernel-inventory digest of the
+  commit it depends on, consuming the four geometry kernels; the
+  `consumers` table of `kernels-domain.json` and the generated inventory
+  carry the entry. The README states that a consumer's digest names the
+  inventory at the pinned commit, since recording the consumer changes
+  the inventory.
+- Second consumer recorded: SCPN-MIRROR-CORE pins the same commit and
+  inventory digest for the numerics kernel `numerics_transcendental`; its
+  native crate depends on `scpn-reactor-kernels-rs` as a git dependency
+  at that commit, the first use of the Rust crate as a library.
+- Third consumer recorded: SCPN-DENSE-PLASMA-FOCUS-CORE retired its
+  byte-identical copy of the numerics kernel for the same pin.
+- Fourth consumer recorded: SCPN-RFP-CORE pins the commit that introduced
+  the Bessel kernel `numerics_bessel` and its inventory digest, the first
+  consumer of that kernel; its native crate depends on the Rust crate at
+  that commit.
+- Fifth consumer recorded: SCPN-SPHEROMAK-CORE pins the same commit for
+  the Bessel kernel and the unit-circle kernel (its axial phases), the
+  first device consumer of `geometry_unit_circle` outside a mesh.
 
 ### Added
+
+- Installation and quick-start sections in the README; a test runs the
+  example, compares its output with the README text, checks that every
+  install command names the tag of the declared version and that the
+  hash-locked install builds without build isolation after the build lock.
+- README badge block for the evidence this repository has earned: the CI,
+  CodeQL, pre-commit, security-audit and docs workflows on `main`, the
+  AGPL-3.0-or-later licence, the commercial licence route and GitHub
+  Sponsors, bound by a contract test; unearned services stay forbidden.
+- Aiming a body, and placing it on a sphere (`geometry_placement`,
+  `cad_placement`, ADR 0017 and ADR 0018). Until now there was **no
+  rotation anywhere in this library**: a body could be moved off the axis
+  but not turned, so every body stood parallel to the axis wherever it
+  was put. A machine whose bodies converge on a point could not be
+  modelled at all — one filed source prints thirty bodies on four
+  latitudes of a spherical chamber, at 20.1, 59.0, 121.0 and 159.9
+  degrees with five, ten, ten and five members, each pointing at the
+  centre.
+
+  **The rotation is built from two angles, never from a direction
+  vector**, and that choice was measured rather than argued. The textbook
+  minimal rotation from `z` to a unit vector divides by `1 + d_z`, which
+  loses every significant digit near the negative `z` axis even for a
+  perfect unit vector: one microradian short of half a turn it departs
+  from orthogonality by `3.6e-4`. The form used here has no such term and
+  departs by at most `4.440892098500626e-16` over two hundred thousand
+  angle pairs, the antipode included. A test computes both and asserts
+  the difference, so the reason cannot be lost.
+
+  Both entry points take circle points rather than angles, which keeps
+  the exactness where it exists: a ring with no twist returns the plain
+  circle bit for bit, and the reversals a sphere needs are sign changes
+  alone.
+
+  **The gate checks that a rotation is a rotation.** A scaling would
+  change every placed body's volume and a reflection its handedness — and
+  a reflection passes every orthonormality check, so only the determinant
+  catches it. Both are asserted.
+
+  The roll about the aimed axis is a convention, not a consequence, and
+  the record says so: a direction fixes two of three degrees of freedom.
+
+  CAD is handed the same rotation, not a second one. The frame the
+  B-rep back-end builds from it departs by at most
+  `1.1102230246251565e-16` in any component, and its measures of the
+  thirty placed solids depart from the analytic forms by at most
+  `4.0e-16` relative. For analytic meshes the corresponding drift over the same
+  thirty placements is `5.1e-14` in volume and `1.0e-15` in area.
+
+- Sine and cosine of an angle a source prints (`geometry_unit_circle`,
+  ADR 0016). Every angle this library had needed was a rational multiple
+  of a turn, which `circle_points` reaches by integer arithmetic without
+  ever forming an angle. A filed source prints latitudes instead — one
+  device family's node set sits at 20.1, 43.4, 59.0, 80.1, 99.9, 121.0,
+  136.6 and 159.9 degrees — and none of those can be reached that way.
+
+  The new path reduces the angle against a three-word split of `pi/2` in
+  a fixed operation order and then evaluates **the same two polynomials**.
+  The domain is declared and refused at its edge: the quadrant index is
+  bounded at `2^21`, measured against the nearest indices at which either
+  reduction product stops being exact (5340355 and 4017387).
+
+  **The residue is not strictly bounded by `pi/4`, and the record says
+  so** rather than asserting a bound that does not hold. The quotient
+  picking the index is formed with a rounded `2/pi`, so the quarter turn
+  is passed by one unit in the last place at `pi/4` and by `3.9e-10` at
+  the top of the domain — where the result is still accurate to one unit
+  in the last place, measured.
+
+  `circle_points` stays the entry point for rings and tessellations, and
+  a test measures why the two are not interchangeable: for a
+  thirty-member ring only 4 of 30 points come out identical, and the
+  exact zeros and ones on the axes belong to the count-based path alone.
+
+  Native parity is bit-exact over a scan of the domain; agreement with
+  the platform library is `2.220446049250313e-16` at worst.
+
+- The rectangular prism (`geometry_primitives`, `cad_brep_solids`,
+  ADR 0015): the first body in this library that is **not a solid of
+  revolution**, and the first that is tessellated exactly rather than
+  approximated. It carries no segment count, because there is no
+  inscribed approximation to refine, and a test asserts that absence on
+  the signature itself.
+
+  Two module descriptions said every body here was a solid of revolution.
+  Both are corrected rather than quietly widened, because consuming
+  families word their non-claims around them.
+
+  **The evidence bounds could not be reused by analogy.** Measured over
+  nine prisms from 1 micrometre to 10 metres and aspect ratios to
+  1000:1, at every deflection the back-end accepts: the mesher returns
+  8 vertices and 12 triangles every time, no deflection changes any
+  measure, and the worst relative volume deviation is 2.581e-16 — falling
+  on either side of the analytic value. The chord bound `2 d / r` needs a
+  radius a prism has no such thing as, and supplying the half-width gives
+  eleven orders of slack; the polygon bound is 0.0997 against a measured
+  difference of exactly zero. So a body without curvature declares a
+  round-off tolerance of `1e-12` instead — four orders above the measured
+  ceiling, three orders below the curved bodies' measure tolerance — and
+  a caller states which regime a body is in by passing its smallest
+  circular radius or `None`.
 
 - CAD body evidence kernel `cad_evidence`
   (`src/scpn_reactor_kernels/cad/evidence.py`, ADR 0009): the fail-closed
@@ -659,38 +694,6 @@ SCPN Reactor Kernels — CHANGELOG
   with scalar and stream bindings proven bit-exact by parity tests; a
   standard-conformant benchmark with a committed local artefact.
 
-### Changed
-
-- Native surface documentation is now a compiler gate, not a habit: the crate
-  denies `missing_docs`, `missing_debug_implementations` and `unsafe_code`, and
-  denies rustdoc's broken and private intra-doc links and invalid Rust code
-  blocks. `cargo doc --no-deps` joins the local `rust` target and the hosted
-  `rust` job, so a public item that ships without documentation fails the build
-  rather than accumulating as debt for the next reader.
-
-- First consumer recorded (ADR 0004): SCPN-Z-PINCH-CORE pins the
-  distribution at `0.1.0.dev0` and the kernel-inventory digest of the
-  commit it depends on, consuming the four geometry kernels; the
-  `consumers` table of `kernels-domain.json` and the generated inventory
-  carry the entry. The README states that a consumer's digest names the
-  inventory at the pinned commit, since recording the consumer changes
-  the inventory.
-- Second consumer recorded: SCPN-MIRROR-CORE pins the same commit and
-  inventory digest for the numerics kernel `numerics_transcendental`; its
-  native crate depends on `scpn-reactor-kernels-rs` as a git dependency
-  at that commit, the first use of the Rust crate as a library.
-- Third consumer recorded: SCPN-DENSE-PLASMA-FOCUS-CORE retired its
-  byte-identical copy of the numerics kernel for the same pin.
-- Fourth consumer recorded: SCPN-RFP-CORE pins the commit that introduced
-  the Bessel kernel `numerics_bessel` and its inventory digest, the first
-  consumer of that kernel; its native crate depends on the Rust crate at
-  that commit.
-- Fifth consumer recorded: SCPN-SPHEROMAK-CORE pins the same commit for
-  the Bessel kernel and the unit-circle kernel (its axial phases), the
-  first device consumer of `geometry_unit_circle` outside a mesh.
-
-### Added
-
 - Repository established as the shared kernel library of the SCPN Reactor
   Systems Research Group: kernel manifest `kernels-domain.json` (schema
   `scpn.reactor-kernels-domain.v1`) with a fail-closed validator, generated
@@ -711,7 +714,6 @@ SCPN Reactor Kernels — CHANGELOG
   stream bindings proven bit-exact by parity tests, and a
   standard-conformant benchmark with a committed local artefact.
 
-
 ### Breaking development generation 1.0.0.dev0
 
 The Python floor and native distribution advance together; the Rust crate
@@ -726,7 +728,6 @@ Public triangle measurements refuse nonfinite outputs; normal-range paths
 retain their arithmetic order. Subnormal area totals are accumulated at scale
 before the final rounding. The draft's half-range ceiling is superseded by
 final-quantity checks with rational and Decimal oracles.
-
 
 ### Breaking development generation 2.0.0.dev0
 

@@ -45,44 +45,44 @@ line-length = 88
 # The provenance header intentionally uses an en dash in the copyright range.
 allowed-confusables = ["–"]
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # import sorting
-    "N",   # naming
-    "D",   # pydocstyle
-    "UP",  # pyupgrade
-    "B",   # bugbear
-    "A",   # builtins shadowing
-    "C4",  # comprehensions
-    "SIM", # simplification
-    "ARG", # unused arguments
-    "PTH", # pathlib usage
-    "RUF", # ruff-specific
-    "S",   # bandit-class security rules
-    "PL",  # pylint
-    "PERF",# performance anti-patterns
-    "FBT", # boolean traps
-    "ISC", # implicit string concatenation
-    "PT",  # pytest style
-    "RET", # return simplification
-    "SLF", # private member access
-    "DTZ", # naive datetimes
-    "PIE", # misc lints
-    "C90", # mccabe complexity
-    "FURB",# modernisation
-    "LOG", # logging defects
-    "G",   # logging format
-    "YTT", # sys.version misuse
-    "EXE", # shebang and executable bits
-    "ICN", # import conventions
-    "INT", # gettext
-    "TID", # tidy imports
-    "FLY", # static join
-    "NPY", # numpy legacy
-    "Q",   # quote consistency
-    "TRY", # exception anti-patterns
-    "ANN", # missing annotations
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # import sorting
+    "N",    # naming
+    "D",    # pydocstyle
+    "UP",   # pyupgrade
+    "B",    # bugbear
+    "A",    # builtins shadowing
+    "C4",   # comprehensions
+    "SIM",  # simplification
+    "ARG",  # unused arguments
+    "PTH",  # pathlib usage
+    "RUF",  # ruff-specific
+    "S",    # bandit-class security rules
+    "PL",   # pylint
+    "PERF", # performance anti-patterns
+    "FBT",  # boolean traps
+    "ISC",  # implicit string concatenation
+    "PT",   # pytest style
+    "RET",  # return simplification
+    "SLF",  # private member access
+    "DTZ",  # naive datetimes
+    "PIE",  # misc lints
+    "C90",  # mccabe complexity
+    "FURB", # modernisation
+    "LOG",  # logging defects
+    "G",    # logging format
+    "YTT",  # sys.version misuse
+    "EXE",  # shebang and executable bits
+    "ICN",  # import conventions
+    "INT",  # gettext
+    "TID",  # tidy imports
+    "FLY",  # static join
+    "NPY",  # numpy legacy
+    "Q",    # quote consistency
+    "TRY",  # exception anti-patterns
+    "ANN",  # missing annotations
 ]
 # Rules deliberately NOT adopted, each with the reason it is wrong here
 # rather than merely inconvenient. A rule that is silenced without a reason

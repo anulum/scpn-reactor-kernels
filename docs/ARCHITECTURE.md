@@ -83,7 +83,7 @@ protection or any actuator; it computes numbers from declared inputs.
 ## Repository layout
 
 | Path | Role |
-|---|---|
+| --- | --- |
 | `kernels-domain.json` | portable source of library identity, kernel inventory and consumers |
 | `kernel-inventory.json` | generated inventory of the implemented kernels (drift-checked) |
 | `src/scpn_reactor_kernels/geometry/` | deterministic circle points, mesh contract, primitives, axial profiles, off-axis placement, STL/GLB exports |
