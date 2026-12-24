@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -30,6 +31,8 @@ from scpn_reactor_kernels.cad import (
 )
 from scpn_reactor_kernels.cad._backend import load_backend
 from scpn_reactor_kernels.errors import CadError
+
+pytestmark = pytest.mark.cad
 
 EXTRAS = {"schema": "test", "digest": "0" * 8, "note": "it's synthetic"}
 
@@ -105,10 +108,10 @@ def test_step_preserves_physical_dimensions(
         ({"obj": object()}, "JSON-serialisable"),
     ],
 )
-def test_invalid_extras_are_refused(extras: object, fragment: str) -> None:
+def test_invalid_extras_are_refused(extras: Any, fragment: str) -> None:
     """Extras must be a JSON-serialisable object."""
     with pytest.raises(CadError, match=fragment):
-        step_bytes(assembly(), extras)  # type: ignore[arg-type]
+        step_bytes(assembly(), extras)
 
 
 def test_malformed_writer_output_is_refused() -> None:

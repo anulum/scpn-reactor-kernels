@@ -26,6 +26,8 @@ from scpn_reactor_kernels.cad import (
 from scpn_reactor_kernels.errors import CadError
 from scpn_reactor_kernels.geometry import TriangleMesh, rectangular_prism
 
+pytestmark = pytest.mark.cad
+
 LINEAR_DEFLECTION_M = 2.0e-7
 ANGULAR_DEFLECTION_RAD = 0.1
 SEGMENTS = 64

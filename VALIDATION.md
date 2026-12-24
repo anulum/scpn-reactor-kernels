@@ -981,7 +981,8 @@ ADR 0019 selects refusal of pre-initialised caller sessions. The reviewed
 borrow-and-restore candidate left derived state changed and is not shipped.
 The public call checks ownership under its lock before Gmsh mutations, raises
 CadError for an existing session, and otherwise initialises with
-interruptible=False and finalises from finally. Worker-thread calls are
+readConfigFiles=False and interruptible=False and finalises from finally, so
+personal gmsh settings cannot change a mesh. Worker-thread calls are
 supported through serial owned sessions. External Gmsh access must not race
 these calls; process isolation is required for independent concurrent sessions.
 

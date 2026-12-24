@@ -25,6 +25,8 @@ from scpn_reactor_kernels.errors import GeometryError
 from scpn_reactor_kernels.geometry import profile_volume_m3
 from scpn_reactor_kernels.geometry.spheres import sphere_profile
 
+pytestmark = pytest.mark.cad
+
 pytest.importorskip("cadquery")
 
 RINGS = 16

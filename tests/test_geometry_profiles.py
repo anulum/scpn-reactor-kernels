@@ -187,8 +187,9 @@ def test_a_profile_refuses_a_bad_sample_and_names_its_index() -> None:
         require_profile("profile", ((0.0, 1.0), (1.0, 2.0), (1.0, 3.0)))
     with pytest.raises(GeometryError, match=r"profile\[1\]\.z: must exceed"):
         require_profile("profile", ((0.0, 1.0), (-1.0, 2.0)))
+    three_values: Any = ((0.0, 1.0, 2.0), (1.0, 2.0))
     with pytest.raises(GeometryError, match=r"profile\[0\]: must be a \(z, radius\)"):
-        require_profile("profile", ((0.0, 1.0, 2.0), (1.0, 2.0)))  # type: ignore[arg-type]
+        require_profile("profile", three_values)
 
 
 def test_two_profiles_must_form_a_well_defined_annulus() -> None:

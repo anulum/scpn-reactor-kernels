@@ -13,7 +13,8 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
-import runpy
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -39,8 +40,6 @@ EXPECTED_OPERATIONS = (
 @pytest.mark.parametrize("git_mode", ["available", "absent"])
 def test_public_cli_retains_every_operation_and_backend(
     tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
     warmup: int,
     repeats: int,
     git_mode: str,
@@ -48,15 +47,15 @@ def test_public_cli_retains_every_operation_and_backend(
     """Write all eleven rows through the real CLI in the observed environment."""
     cadquery_present = importlib.util.find_spec("cadquery") is not None
     gmsh_present = importlib.util.find_spec("gmsh") is not None
+    environment = dict(os.environ)
     if git_mode == "absent":
         empty_path = tmp_path / "empty-command-path"
         empty_path.mkdir()
-        monkeypatch.setenv("PATH", str(empty_path))
+        environment["PATH"] = str(empty_path)
     output = tmp_path / "nested" / "results"
-    monkeypatch.setattr(
-        sys,
-        "argv",
+    done = subprocess.run(
         [
+            sys.executable,
             str(BENCHMARK),
             "--warmup",
             str(warmup),
@@ -67,10 +66,12 @@ def test_public_cli_retains_every_operation_and_backend(
             "--output",
             str(output),
         ],
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
     )
-    with pytest.raises(SystemExit) as stopped:
-        runpy.run_path(str(BENCHMARK), run_name="__main__")
-    assert stopped.value.code == 0
+    assert done.returncode == 0, done.stderr
     target = output / "cad.catalogue-regression.json"
     artefact = json.loads(target.read_text(encoding="utf-8"))
     assert artefact["schema"] == "scpn-reactor-kernels.cad-benchmark.v1"
@@ -79,7 +80,7 @@ def test_public_cli_retains_every_operation_and_backend(
     assert artefact["parameters"]["repeats"] == repeats
     rows = artefact["results"]
     assert tuple((row["name"], row["backend"]) for row in rows) == EXPECTED_OPERATIONS
-    printed = capsys.readouterr().out
+    printed = done.stdout
     assert str(target) in printed
     for row in rows:
         available = cadquery_present and (row["backend"] != "gmsh" or gmsh_present)

@@ -285,14 +285,15 @@ def test_changelog_starts_unreleased() -> None:
     assert "[Unreleased]" in changelog
 
 
-def test_cad_extra_keeps_the_compatible_trame_major() -> None:
-    """The declared CAD resolver excludes Trame 4 until its VTK peer supports it."""
+def test_cad_extra_and_its_lock_hold_one_trame_major() -> None:
+    """The extra pins both back-ends; the locked Trame packages share one major."""
     with (REPO / "pyproject.toml").open("rb") as project_file:
         project = tomllib.load(project_file)
     cad_requirements = project["project"]["optional-dependencies"]["cad"]
-    assert "cadquery==2.8.0" in cad_requirements
-    assert "gmsh==4.15.2" in cad_requirements
-    assert "trame>=3.13.2,<4" in cad_requirements
+    assert cad_requirements == ["cadquery==2.8.0", "gmsh==4.15.2"]
+    lock = (REPO / "requirements-cad.txt").read_text(encoding="utf-8")
+    majors = dict(re.findall(r"(?m)^(trame|trame-client|trame-server)==(\d+)\.", lock))
+    assert majors == {"trame": "4", "trame-client": "4", "trame-server": "4"}
 
 
 def test_manifest_declares_the_library_truth() -> None:

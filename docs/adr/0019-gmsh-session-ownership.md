@@ -40,7 +40,7 @@ No library call closes a caller session on their behalf. Tests use real Gmsh:
 valid and invalid STEP requests with an existing session preserve model entities,
 options and derived bounding-box state; owned success and failure finalise;
 two worker-thread calls produce the same MSH bytes as a main-thread call.
-A real higher-order mesh exercises the element-type guard without a fake backend.
+A real second-order mesh exercises the element-type guard without a fake backend.
 
 The lock coordinates only calls through this module. External Gmsh calls must
 not race this library. This does not claim crash isolation or thread safety for
@@ -56,3 +56,12 @@ after the ownership refusal and inside the newly owned session, before
 Caller-session refusal tests now also preserve the caller's string unit
 option. The lock and external concurrency boundary above remain applicable;
 no borrowing or option restoration is introduced.
+
+## Addendum 2026-12-22 — no configuration files
+
+Gmsh reads `.gmshrc` and `.gmsh-options` from the home directory when a session
+opens. A personal `Mesh.MeshSizeFactor = 0.5` changed the reference mesh from
+2240 to 11590 nodes, and `Mesh.ElementOrder = 2` made every call fail, although
+this kernel promises one fixed option set. The owned session is therefore
+initialised with `readConfigFiles=False`. A test runs the public call in a
+process whose home directory holds such a file and compares the mesh bytes.

@@ -290,7 +290,15 @@ def _optimal_box(shape: Any) -> tuple[float, float, float, float, float, float]:
     brep_bnd_lib.BRepBndLib.AddOptimal_s(
         shape.wrapped, box, use_triangulation, add_shape_tolerance
     )
-    return tuple(float(value) for value in box.Get())  # type: ignore[return-value]
+    x_low, y_low, z_low, x_high, y_high, z_high = box.Get()
+    return (
+        float(x_low),
+        float(y_low),
+        float(z_low),
+        float(x_high),
+        float(y_high),
+        float(z_high),
+    )
 
 
 def _workplane(z_low_m: float) -> Any:

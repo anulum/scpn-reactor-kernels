@@ -27,6 +27,8 @@ from scpn_reactor_kernels.cad import (
 from scpn_reactor_kernels.errors import CadError
 from scpn_reactor_kernels.geometry import TriangleMesh, cylinder_solid, stl_bytes
 
+pytestmark = pytest.mark.cad
+
 LINEAR_M = 1.0e-4
 ANGULAR_RAD = 0.1
 

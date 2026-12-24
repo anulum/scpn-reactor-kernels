@@ -31,6 +31,8 @@ from scpn_reactor_kernels.geometry import (
     translate,
 )
 
+pytestmark = pytest.mark.cad
+
 OFFSET_M = (0.11, -0.07, 0.013)
 
 

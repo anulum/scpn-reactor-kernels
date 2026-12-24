@@ -39,6 +39,8 @@ from scpn_reactor_kernels.geometry import (
 )
 from scpn_reactor_kernels.geometry.trig import radians_from_degrees
 
+pytestmark = pytest.mark.cad
+
 #: No twist between latitudes.
 NO_TWIST = (1.0, 0.0)
 

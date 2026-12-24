@@ -35,6 +35,8 @@ from scpn_reactor_kernels.geometry import (
     profiled_solid,
 )
 
+pytestmark = pytest.mark.cad
+
 #: A narrow-wide-narrow profile of the shape a confined flux tube takes.
 WAIST = (
     (0.0, 0.0225),

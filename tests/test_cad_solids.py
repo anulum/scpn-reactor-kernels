@@ -38,6 +38,8 @@ from scpn_reactor_kernels.cad import (
 )
 from scpn_reactor_kernels.errors import CadError
 
+pytestmark = pytest.mark.cad
+
 
 def test_cylinder_measures_agree_with_the_analytic_forms() -> None:
     """Volume pi r^2 h and area 2 pi r h + 2 pi r^2 within the declared tolerance."""

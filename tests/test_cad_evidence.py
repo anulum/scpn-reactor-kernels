@@ -55,6 +55,8 @@ from scpn_reactor_kernels.geometry import (
     rectangular_prism,
 )
 
+pytestmark = pytest.mark.cad
+
 LINEAR_DEFLECTION_M = 1.0e-4
 ANGULAR_DEFLECTION_RAD = 0.1
 SEGMENTS = 64

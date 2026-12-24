@@ -20,12 +20,10 @@ dynamic = ["version"]
 
 # The CAD kernel group sits behind an optional extra: the pinned
 # third-party B-rep kernel (CadQuery/OCP) and the volume mesher (gmsh).
-# Current trame-vtk requires trame-client <4; Trame 4 requires client >=4.
 [project.optional-dependencies]
 cad = [
     "cadquery==2.8.0",
     "gmsh==4.15.2",
-    "trame>=3.13.2,<4",
 ]
 
 [tool.setuptools.dynamic]
@@ -139,6 +137,11 @@ max-statements = 52
 # assert is the pytest contract surface; the accuracy and parity sweeps use
 # seeded standard pseudo-random grids (deterministic, not cryptographic)
 "tests/*" = ["S101", "S311"]
+# these tests start the test's own interpreter with fixed vectors, without a
+# shell or untrusted input (scope of S603)
+"tests/package_sets.py" = ["S603"]
+"tests/test_cad_benchmark_cli.py" = ["S603"]
+"tests/test_cad_volume_mesh.py" = ["S603"]
 # the changelog test starts Towncrier with the test's own interpreter and one
 # fixed vector, without a shell or untrusted input (scope of S603)
 "tests/test_documentation_site.py" = ["S603"]

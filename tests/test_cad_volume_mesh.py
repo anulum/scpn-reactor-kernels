@@ -11,6 +11,9 @@
 from __future__ import annotations
 
 import math
+import os
+import subprocess
+import sys
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -28,10 +31,10 @@ from scpn_reactor_kernels.cad import (
     tetrahedron_volume,
 )
 from scpn_reactor_kernels.cad._backend import load_backend
-from scpn_reactor_kernels.cad.volume_mesh import (
-    MODEL_NAME,
-)
+from scpn_reactor_kernels.cad.volume_mesh import MODEL_NAME, read_volume_entity
 from scpn_reactor_kernels.errors import CadError
+
+pytestmark = pytest.mark.cad
 
 gmsh = pytest.importorskip("gmsh")
 
@@ -202,20 +205,62 @@ def test_existing_session_is_refused_without_mutation(
     assert gmsh.option.getNumber("General.BoundingBoxSize") == bounding
 
 
-def test_owned_session_cleanup_after_real_backend_refusal(
-    monkeypatch: pytest.MonkeyPatch, step: bytes
-) -> None:
-    """A real higher-order mesh exercises element refusal and finalisation."""
-    from scpn_reactor_kernels.cad import volume_mesh
-
-    monkeypatch.setattr(
-        volume_mesh,
-        "GMSH_OPTIONS",
-        (*volume_mesh.GMSH_OPTIONS, ("Mesh.ElementOrder", 2.0)),
-    )
-    with pytest.raises(CadError, match="unexpected element type"):
-        gmsh_volume_mesh(step, LENGTH_M)
+def test_owned_session_is_closed_after_a_real_refusal() -> None:
+    """A STEP file without a volume is refused and the owned session is closed."""
+    with pytest.raises(CadError, match="no volume entity"):
+        gmsh_volume_mesh(STEP_WITHOUT_A_VOLUME, LENGTH_M)
     assert not gmsh.isInitialized()
+
+
+@pytest.mark.parametrize("order", [1, 2])
+def test_only_four_node_tetrahedra_are_summed(order: int) -> None:
+    """First-order elements are summed; a real second-order mesh is refused."""
+    gmsh.initialize(readConfigFiles=False)
+    gmsh.option.setNumber("General.Terminal", 0.0)
+    gmsh.option.setNumber("Mesh.ElementOrder", float(order))
+    box = gmsh.model.occ.addBox(0.0, 0.0, 0.0, 1.0, 2.0, 3.0)
+    gmsh.model.occ.synchronize()
+    gmsh.model.mesh.generate(3)
+    tags, coordinates, _ = gmsh.model.mesh.getNodes()
+    points = {
+        int(tag): (
+            float(coordinates[3 * index]),
+            float(coordinates[3 * index + 1]),
+            float(coordinates[3 * index + 2]),
+        )
+        for index, tag in enumerate(tags)
+    }
+    if order == 1:
+        entity = read_volume_entity(gmsh, box, points)
+        assert (entity.tag, entity.element_count > 0) == (box, True)
+        assert math.isclose(entity.volume_m3, 6.0, rel_tol=1e-9)
+    else:
+        with pytest.raises(CadError, match="unexpected element type 11 in volume"):
+            read_volume_entity(gmsh, box, points)
+
+
+def test_personal_gmsh_configuration_does_not_change_the_mesh(
+    tmp_path: Path, step: bytes
+) -> None:
+    """A configuration file that halves every element size has no effect."""
+    (tmp_path / ".gmshrc").write_text("Mesh.MeshSizeFactor = 0.5;\n", encoding="utf-8")
+    source = tmp_path / "assembly.step"
+    source.write_bytes(step)
+    request = (
+        "import sys; from pathlib import Path; "
+        "from scpn_reactor_kernels.cad import gmsh_volume_mesh; "
+        "mesh = gmsh_volume_mesh(Path(sys.argv[1]).read_bytes(), float(sys.argv[2])); "
+        "print(mesh.node_count, mesh.msh_sha256())"
+    )
+    done = subprocess.run(
+        [sys.executable, "-c", request, str(source), str(LENGTH_M)],
+        env={**os.environ, "HOME": str(tmp_path), "GMSH_HOME": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    reference = gmsh_volume_mesh(step, LENGTH_M)
+    assert done.stdout.split() == [str(reference.node_count), reference.msh_sha256()]
 
 
 def test_worker_threads_own_serial_fresh_sessions(step: bytes) -> None:

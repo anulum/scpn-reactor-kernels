@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import math
+from typing import Any
 
 import pytest
 
@@ -24,14 +25,14 @@ from scpn_reactor_kernels.geometry import (
 )
 
 
-def as_mesh(vertices: object, faces: object) -> TriangleMesh:
+def as_mesh(vertices: Any, faces: Any) -> TriangleMesh:
     """Wrap raw streams into the validated mesh contract."""
     return TriangleMesh(
         name="body",
         role="test",
         material_identifier="none",
-        vertices=vertices,  # type: ignore[arg-type]
-        faces=faces,  # type: ignore[arg-type]
+        vertices=vertices,
+        faces=faces,
     )
 
 

@@ -27,6 +27,8 @@ session before changing any options or models; callers needing simultaneous
 independent sessions must isolate them in separate processes. Calls through
 this kernel are serialised. It opens its own session without installing a
 signal handler, allowing worker-thread calls, and finalises it on every exit.
+Personal and system gmsh configuration files are not read, so the option set
+of this module is the only one that applies.
 External code must not initialise or mutate gmsh concurrently with this call.
 See ADR 0019 for the explicit ownership boundary.
 """
@@ -192,11 +194,52 @@ def _meshing_session(gmsh: ModuleType) -> Iterator[str]:
             "gmsh: existing caller session; use an isolated process or close "
             "that session before meshing"
         )
-    gmsh.initialize(interruptible=False)
+    gmsh.initialize(readConfigFiles=False, interruptible=False)
     try:
         yield MODEL_NAME
     finally:
         gmsh.finalize()
+
+
+def read_volume_entity(
+    gmsh: ModuleType, tag: int, points: dict[int, tuple[float, float, float]]
+) -> VolumeEntity:
+    """Summarise one meshed volume of an open gmsh session.
+
+    Parameters
+    ----------
+    gmsh
+        The gmsh module with an initialised session and a generated mesh;
+        only read here.
+    tag
+        gmsh tag of the volume entity.
+    points
+        Coordinates in metres by node tag.
+
+    Returns
+    -------
+    VolumeEntity
+        Element count and summed tetrahedra volume in fixed order.
+
+    Raises
+    ------
+    CadError
+        If the volume holds any element other than a four-node tetrahedron.
+    """
+    types, _, nodes = gmsh.model.mesh.getElements(3, tag)
+    count = 0
+    total = 0.0
+    for element_type, element_nodes in zip(types, nodes, strict=True):
+        if int(element_type) != TETRAHEDRON_TYPE:
+            raise CadError(
+                f"mesh: unexpected element type {int(element_type)} in volume {tag}"
+            )
+        corners = [int(node) for node in element_nodes]
+        for start in range(0, len(corners), 4):
+            v0, v1, v2, v3 = (points[corners[start + offset]] for offset in range(4))
+            total += tetrahedron_volume(v0, v1, v2, v3)
+            count += 1
+    return VolumeEntity(tag, count, total)
 
 
 def gmsh_volume_mesh(step: bytes, characteristic_length_m: float) -> VolumeMesh:
@@ -257,30 +300,14 @@ def gmsh_volume_mesh(step: bytes, characteristic_length_m: float) -> VolumeMesh:
                 )
                 for index, tag in enumerate(node_tags)
             }
-            entities: list[VolumeEntity] = []
-            for _, tag in volumes:
-                types, _, nodes = gmsh.model.mesh.getElements(3, tag)
-                count = 0
-                total = 0.0
-                for element_type, element_nodes in zip(types, nodes, strict=True):
-                    if int(element_type) != TETRAHEDRON_TYPE:
-                        raise CadError(
-                            f"mesh: unexpected element type {int(element_type)} "
-                            f"in volume {tag}"
-                        )
-                    corners = [int(node) for node in element_nodes]
-                    for start in range(0, len(corners), 4):
-                        v0, v1, v2, v3 = (
-                            points[corners[start + offset]] for offset in range(4)
-                        )
-                        total += tetrahedron_volume(v0, v1, v2, v3)
-                        count += 1
-                entities.append(VolumeEntity(int(tag), count, total))
+            entities = tuple(
+                read_volume_entity(gmsh, int(tag), points) for _, tag in volumes
+            )
             gmsh.write(str(target))
         data = target.read_bytes()
     return VolumeMesh(
         msh_bytes=data,
         characteristic_length_m=length,
         node_count=len(points),
-        entities=tuple(entities),
+        entities=entities,
     )

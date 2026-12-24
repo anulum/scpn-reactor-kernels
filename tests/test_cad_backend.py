@@ -10,11 +10,11 @@
 
 from __future__ import annotations
 
-import importlib
-from collections.abc import Callable
-from types import ModuleType
+import json
+from pathlib import Path
 
 import pytest
+from package_sets import run_without
 
 from scpn_reactor_kernels.cad._backend import (
     INSTALL_HINT,
@@ -23,52 +23,60 @@ from scpn_reactor_kernels.cad._backend import (
 )
 from scpn_reactor_kernels.errors import CadError, CadUnavailableError, KernelInputError
 
-
-def blocking(names: set[str]) -> Callable[..., ModuleType]:
-    """Return an import function that refuses the given module names."""
-    original = importlib.import_module
-
-    def fake(name: str, package: str | None = None) -> ModuleType:
-        if name in names:
-            raise ImportError(name)
-        return original(name, package)
-
-    return fake
+VERSIONS = (
+    "import json; from scpn_reactor_kernels.cad import backend_versions; "
+    "print(json.dumps(backend_versions()))"
+)
+"""Program that prints the versions a process can see."""
 
 
-def test_missing_backend_is_a_named_refusal(monkeypatch: pytest.MonkeyPatch) -> None:
-    """A missing back-end raises CadUnavailableError with the install hint."""
-    monkeypatch.setattr(importlib, "import_module", blocking({"cadquery"}))
-    with pytest.raises(CadUnavailableError, match="cadquery") as info:
-        load_backend("cadquery")
-    assert INSTALL_HINT in str(info.value)
-    assert isinstance(info.value, CadError)
-    assert isinstance(info.value, KernelInputError)
-    assert info.value.__cause__ is not None
-
-
-def test_versions_report_unavailable_backends(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Each version entry falls back to 'unavailable' when its module is absent."""
-    monkeypatch.setattr(
-        importlib, "import_module", blocking({"cadquery", "OCP", "gmsh"})
+def test_missing_backend_is_a_named_refusal(tmp_path: Path) -> None:
+    """Without the package the refusal names it and says how to install it."""
+    program = (
+        "from scpn_reactor_kernels.cad._backend import load_backend\n"
+        "load_backend('cadquery')\n"
     )
-    assert backend_versions() == {
+    done = run_without(tmp_path, ("cadquery",), program)
+    assert done.returncode == 1
+    assert "ModuleNotFoundError: No module named 'cadquery'" in done.stderr
+    last = done.stderr.strip().splitlines()[-1]
+    assert last.startswith("scpn_reactor_kernels.errors.CadUnavailableError: cadquery:")
+    assert last.endswith(INSTALL_HINT)
+    assert issubclass(CadUnavailableError, CadError)
+    assert issubclass(CadError, KernelInputError)
+
+
+def test_versions_report_unavailable_backends(tmp_path: Path) -> None:
+    """Each version entry is 'unavailable' where no back-end is installed."""
+    done = run_without(tmp_path, ("cadquery", "OCP", "gmsh"), VERSIONS)
+    assert (done.returncode, done.stderr) == (0, "")
+    assert json.loads(done.stdout) == {
         "cadquery": "unavailable",
         "ocp": "unavailable",
         "gmsh": "unavailable",
     }
 
 
-def test_versions_report_a_partial_installation(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """CadQuery present without OCP or gmsh yields the two unavailable entries."""
-    pytest.importorskip("cadquery")
-    monkeypatch.setattr(importlib, "import_module", blocking({"OCP", "gmsh"}))
-    versions = backend_versions()
-    assert versions["cadquery"] != "unavailable"
-    assert versions["ocp"] == "unavailable"
-    assert versions["gmsh"] == "unavailable"
+@pytest.mark.cad
+def test_versions_report_a_partial_installation(tmp_path: Path) -> None:
+    """An installation without gmsh still reports the versions of the other two."""
+    done = run_without(tmp_path, ("gmsh",), VERSIONS)
+    assert done.returncode == 0, done.stderr
+    versions = json.loads(done.stdout)
+    assert versions == {**backend_versions(), "gmsh": "unavailable"}
+    assert "unavailable" not in {versions["cadquery"], versions["ocp"]}
+
+
+@pytest.mark.cad
+def test_versions_report_a_broken_installation(tmp_path: Path) -> None:
+    """CadQuery without its OpenCASCADE binding counts as unavailable; gmsh stays."""
+    done = run_without(tmp_path, ("OCP",), VERSIONS)
+    assert done.returncode == 0, done.stderr
+    assert json.loads(done.stdout) == {
+        "cadquery": "unavailable",
+        "ocp": "unavailable",
+        "gmsh": backend_versions()["gmsh"],
+    }
 
 
 def test_versions_are_strings_when_installed() -> None:
