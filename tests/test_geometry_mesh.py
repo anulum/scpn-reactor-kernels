@@ -292,7 +292,13 @@ def test_the_volume_survives_translation(offset: tuple[float, float, float]) -> 
 def test_the_translated_volume_is_bit_identical_to_the_unmoved_one() -> None:
     """Exactly representable offsets change nothing at all, not merely little."""
     unmoved = tetrahedron().signed_volume_m3()
-    for offset in ((1.0e2,) * 3, (1.0e4,) * 3, (1.0e8,) * 3, (-1.0e8, 1.0e8, -1.0e8)):
+    offsets = (
+        (1.0e2, 1.0e2, 1.0e2),
+        (1.0e4, 1.0e4, 1.0e4),
+        (1.0e8, 1.0e8, 1.0e8),
+        (-1.0e8, 1.0e8, -1.0e8),
+    )
+    for offset in offsets:
         assert tetrahedron(vertices=moved(offset)).signed_volume_m3() == unmoved
 
 

@@ -7,6 +7,9 @@
 # SCPN Reactor Kernels — pre-commit hooks (repository-local, pinned via .venv)
 
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
+# Hooks without their own stage list run before a commit and before a push,
+# never again at commit-msg: that stage carries only the commit-message checks.
+default_stages: [pre-commit, pre-push]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -86,7 +89,7 @@ repos:
         types: [python]
       - id: mypy-strict
         name: mypy strict
-        entry: .venv/bin/mypy --strict src tools tests benchmarks
+        entry: .venv/bin/mypy --strict src tools tests benchmarks conftest.py
         language: system
         pass_filenames: false
         types: [python]

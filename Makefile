@@ -38,7 +38,7 @@ lint:
 	$(VENV)/ruff format --check .
 
 typecheck:
-	$(VENV)/mypy --strict src tools tests benchmarks
+	$(VENV)/mypy --strict src tools tests benchmarks conftest.py
 
 test:
 	$(VENV)/pytest -q --cov=src --cov=tools --cov-branch --cov-fail-under=100
@@ -46,6 +46,7 @@ test:
 validate:
 	$(PYTHON) tools/validate_kernels_domain.py kernels-domain.json
 	$(PYTHON) tools/generate_kernel_inventory.py --check
+	$(PYTHON) tools/audit_workflows.py
 
 rust:
 	cd rust && cargo fmt --check && cargo clippy --all-targets --features python -- -D warnings && cargo doc --no-deps --features python && cargo test

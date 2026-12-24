@@ -36,7 +36,7 @@ jobs:
       - name: Ruff format
         run: ruff format --check .
       - name: Mypy strict
-        run: mypy --strict src tools tests benchmarks
+        run: mypy --strict src tools tests benchmarks conftest.py
       - name: Kernel manifest
         run: python tools/validate_kernels_domain.py kernels-domain.json
       - name: Kernel inventory drift

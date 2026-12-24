@@ -380,9 +380,9 @@ claimed). The local sequence is:
 ```bash
 make venv        # .venv with the pinned development toolchain
 make lint        # ruff check + ruff format --check
-make typecheck   # mypy --strict src tools tests benchmarks
+make typecheck   # mypy --strict src tools tests benchmarks conftest.py
 make test        # pytest with 100 % statement and branch coverage
-make validate    # kernel manifest and inventory checks
+make validate    # kernel manifest, inventory and workflow checks
 make rust        # native crate: fmt, clippy (warnings denied), tests
 make preflight   # the full fail-closed gate sequence
 ```
