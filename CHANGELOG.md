@@ -10,6 +10,11 @@ SCPN Reactor Kernels — CHANGELOG
 
 # Changelog
 
+Each release adds its notes below this paragraph. The older entries were written
+by hand.
+
+<!-- towncrier release notes start -->
+
 ## [Unreleased]
 
 ### Changed
