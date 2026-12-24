@@ -24,7 +24,7 @@ default = []
 python = ["dep:pyo3"]
 
 [dependencies]
-pyo3 = { version = "0.29", features = ["extension-module"], optional = true }
+pyo3 = { version = "0.30", features = ["extension-module"], optional = true }
 
 [lints.rust]
 # Every public item of a native surface carries rustdoc. A binding that
