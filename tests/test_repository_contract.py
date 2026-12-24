@@ -21,6 +21,7 @@ from manifest_io import load_json_object, sha256_of_file
 REPO = Path(__file__).resolve().parents[1]
 
 REQUIRED_PATHS = (
+    ".devcontainer/devcontainer.json",
     ".editorconfig",
     ".gitattributes",
     ".github/CODEOWNERS",
@@ -36,6 +37,7 @@ REQUIRED_PATHS = (
     ".github/workflows/reusable-tests.yml",
     ".gitignore",
     ".pre-commit-config.yaml",
+    ".vale.ini",
     ".zenodo.json",
     "ARCHITECTURE.md",
     "CHANGELOG.md",
@@ -50,9 +52,12 @@ REQUIRED_PATHS = (
     "README.md",
     "REUSE.toml",
     "ROADMAP.md",
+    "SECURITY-INSIGHTS.yml",
     "SECURITY.md",
     "SUPPORT.md",
     "VALIDATION.md",
+    "changelog.d/README.md",
+    "codemeta.json",
     "benchmarks/geometry_tessellation.py",
     "benchmarks/results/geometry_tessellation.local.json",
     "benchmarks/transcendental.py",
@@ -65,6 +70,9 @@ REQUIRED_PATHS = (
     "docs/ARCHITECTURE.md",
     "docs/THREAT_MODEL.md",
     "docs/adr/0001-repository-boundary.md",
+    "docs/index.md",
+    "docs/llms.txt",
+    "mkdocs.yml",
     "docs/adr/0002-geometry-kernels.md",
     "docs/adr/0003-numerics-transcendental-kernels.md",
     "docs/adr/0004-first-consumer-pin.md",
@@ -172,7 +180,7 @@ BADGE = re.compile(r"\[!\[([^\]]+)\]\(([^)\s]+)\)\]\(([^)\s]+)\)")
 
 @pytest.mark.parametrize("relative", REQUIRED_PATHS)
 def test_required_path_exists_and_is_not_empty(relative: str) -> None:
-    """Every Tier-0 and library surface exists with content."""
+    """Every required surface exists with content."""
     path = REPO / relative
     assert path.is_file(), relative
     assert path.stat().st_size > 0, relative

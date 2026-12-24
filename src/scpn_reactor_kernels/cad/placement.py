@@ -72,8 +72,12 @@ def translate_brep(
         placed solid is not claimed bit-identical to its measure of the
         source solid, only within the declared tolerance of the analytic
         form.
-    offset_x_m, offset_y_m, offset_z_m
-        Translation in metres; every component finite.
+    offset_x_m
+        Translation along ``x`` in metres; finite.
+    offset_y_m
+        Translation along ``y`` in metres; finite.
+    offset_z_m
+        Translation along ``z`` in metres; finite.
     name
         Name of the placed body. A ring of identical bodies needs one name
         per member, so the caller may rename here; ``None`` keeps the

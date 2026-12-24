@@ -19,4 +19,10 @@ coverage==7.18.0
 reuse==6.3.0
 PyYAML==6.0.4
 types-PyYAML==6.0.12.20261206
+basedpyright==1.40.2
+pydoclint==0.12.0
+pytest-randomly==5.1.0
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+towncrier==26.9.0
 maturin==1.16.0

@@ -98,8 +98,10 @@ def ratio(numerator: float, denominator: float) -> float:
 
     Parameters
     ----------
-    numerator, denominator
-        The two operands.
+    numerator
+        The dividend.
+    denominator
+        The divisor.
 
     Returns
     -------

@@ -14,7 +14,7 @@ build-backend = "setuptools.build_meta"
 name = "scpn-reactor-kernels"
 description = "Shared physics and geometry kernels of the SCPN Reactor Systems Research Group"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 license = "AGPL-3.0-or-later"
 dynamic = ["version"]
 
@@ -38,7 +38,7 @@ where = ["src"]
 scpn_reactor_kernels = ["py.typed"]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py313"
 line-length = 88
 
 [tool.ruff.lint]
@@ -139,12 +139,22 @@ max-statements = 52
 # assert is the pytest contract surface; the accuracy and parity sweeps use
 # seeded standard pseudo-random grids (deterministic, not cryptographic)
 "tests/*" = ["S101", "S311"]
+# the changelog test starts Towncrier with the test's own interpreter and one
+# fixed vector, without a shell or untrusted input (scope of S603)
+"tests/test_documentation_site.py" = ["S603"]
+# the ownership test lists the tracked tree with one fixed `git ls-files`
+# vector resolved through shutil.which, without a shell or untrusted input
+# (scope of S603)
+"tests/test_file_ownership.py" = ["S603"]
 # these two tests exist to prove that a boolean is refused as a count, so
 # passing a boolean positionally IS the test (scope of FBT003)
 "tests/test_geometry_trig.py" = ["S101", "S311", "FBT003"]
 # preflight executes fixed argument vectors of repository gates without a
 # shell and without untrusted input (scope of S603/S607)
 "tools/preflight.py" = ["S603", "S607"]
+# the preflight tests build throwaway Git repositories with a fixed `git`
+# vector resolved through shutil.which, without a shell (scope of S603)
+"tests/test_preflight.py" = ["S603"]
 # the enrolment test lists the tracked tree with a fixed git argument vector
 # without a shell (scope of S603)
 "tests/test_surface_enrollment.py" = ["S603"]
@@ -172,20 +182,80 @@ known-first-party = [
 
 [tool.mypy]
 strict = true
-python_version = "3.12"
+python_version = "3.13"
 warn_unreachable = true
 pretty = true
 mypy_path = ["tools", "src", "tests"]
 
+# The second type checker beside mypy; it finds the tools as pytest does.
+[tool.basedpyright]
+include = ["src", "tools", "tests", "benchmarks", "conftest.py"]
+extraPaths = ["tools", "src"]
+pythonVersion = "3.13"
+typeCheckingMode = "standard"
+
+# Docstrings agree with their signatures. The types stay in the annotations
+# alone, and "Raises" also names exceptions that a called function raises.
+[tool.pydoclint]
+style = "numpy"
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+# Dataclass fields are documented as constructor parameters, which this check
+# does not know; tests/test_documented_fields.py requires every field instead.
+check-class-attributes = false
+skip-checking-raises = true
+
+# pytest-randomly shuffles the order of every run; a warning is a failure.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q --strict-markers"
+markers = ["cad: needs the optional CAD back-end"]
+filterwarnings = ["error"]
 
 [tool.coverage.run]
 branch = true
+# the tests start the tools in processes of their own; these are measured too
+patch = ["subprocess"]
 source = ["tools", "src"]
 
 [tool.coverage.report]
 fail_under = 100
 show_missing = true
 exclude_also = ['if __name__ == "__main__":']
+
+[tool.towncrier]
+directory = "changelog.d"
+filename = "CHANGELOG.md"
+template = "changelog.d/changes.md.j2"
+# the version line is a Markdown heading, so nothing is drawn below it
+underlines = ["", "", ""]
+start_string = "<!-- towncrier release notes start -->\n"
+title_format = "## [{version}] - {project_date}"
+issue_format = ""
+ignore = ["README.md"]
+
+[[tool.towncrier.type]]
+directory = "added"
+name = "Added"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "changed"
+name = "Changed"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "fixed"
+name = "Fixed"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "removed"
+name = "Removed"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "security"
+name = "Security"
+showcontent = true

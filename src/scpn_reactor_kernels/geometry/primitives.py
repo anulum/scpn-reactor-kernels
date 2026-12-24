@@ -37,6 +37,13 @@ from scpn_reactor_kernels.validation import require_finite, require_positive
 def _require_extent(z_low: float, z_high: float) -> None:
     """Validate an axial extent.
 
+    Parameters
+    ----------
+    z_low
+        Lower end of the axial extent.
+    z_high
+        Upper end of the axial extent.
+
     Raises
     ------
     GeometryError
@@ -76,8 +83,10 @@ def cylinder_solid(
     ----------
     radius_m
         Cylinder radius; strictly positive.
-    z_low_m, z_high_m
-        Axial extent; ``z_high_m > z_low_m``.
+    z_low_m
+        Lower end of the axial extent.
+    z_high_m
+        Upper end of the axial extent; ``z_high_m > z_low_m``.
     segments
         Circumferential segments; at least 8 and a multiple of 8.
 
@@ -127,11 +136,14 @@ def annular_tube(
 
     Parameters
     ----------
-    inner_radius_m, outer_radius_m
-        Bore and outer radii; both strictly positive with
-        ``outer_radius_m > inner_radius_m``.
-    z_low_m, z_high_m
-        Axial extent; ``z_high_m > z_low_m``.
+    inner_radius_m
+        Bore radius; strictly positive.
+    outer_radius_m
+        Outer radius; ``outer_radius_m > inner_radius_m``.
+    z_low_m
+        Lower end of the axial extent.
+    z_high_m
+        Upper end of the axial extent; ``z_high_m > z_low_m``.
     segments
         Circumferential segments; at least 8 and a multiple of 8.
 
@@ -195,11 +207,15 @@ def rectangular_prism(
 
     Parameters
     ----------
-    width_x_m, depth_y_m
-        Full extents along ``x`` and ``y``; both strictly positive. The
-        body is centred on the axis in both, as the round primitives are.
-    z_low_m, z_high_m
-        Axial extent; ``z_high_m > z_low_m``.
+    width_x_m
+        Full extent along ``x``; strictly positive. The body is centred on
+        the axis in both directions, as the round primitives are.
+    depth_y_m
+        Full extent along ``y``; strictly positive.
+    z_low_m
+        Lower end of the axial extent.
+    z_high_m
+        Upper end of the axial extent; ``z_high_m > z_low_m``.
 
     Returns
     -------

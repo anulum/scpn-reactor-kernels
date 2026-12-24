@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import shutil
 from pathlib import Path
@@ -74,12 +75,10 @@ def test_inventory_reports_exact_kernel_set() -> None:
     assert inventory["source"]["manifest_sha256"] == sha256_of_file(MANIFEST)
 
 
-def test_committed_inventory_is_in_sync(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_committed_inventory_is_in_sync(capsys: pytest.CaptureFixture[str]) -> None:
     """The committed inventory matches a fresh generation byte for byte."""
-    monkeypatch.chdir(REPO)
-    assert main(["--check"]) == 0
+    with contextlib.chdir(REPO):
+        assert main(["--check"]) == 0
     assert "PASS in sync" in capsys.readouterr().out
 
 

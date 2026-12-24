@@ -54,7 +54,7 @@ twenty sources of truth.
    portfolio's review authority.
 6. The library is not a device core, is not listed in the configuration
    map (it owns no configuration), carries no SPO registry pin, no CONTROL
-   adapter specification and no Studio descriptor; the shared Tier-0
+   adapter specification and no Studio descriptor; the shared repository
    scaffold profile applies in full.
 
 ## Alternatives considered

@@ -129,6 +129,18 @@ def _integer_count(name: str, value: Any) -> int:
     than truncated, because a fractional count names a tessellation that
     does not exist. Booleans are refused by the callers before this.
 
+    Parameters
+    ----------
+    name
+        Field name reported in the rejection message.
+    value
+        The caller's count, of any type.
+
+    Returns
+    -------
+    int
+        The count as a Python integer.
+
     Raises
     ------
     GeometryError

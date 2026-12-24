@@ -65,7 +65,7 @@ kernel. Its contract, fixed in
 [`docs/adr/0001-repository-boundary.md`](docs/adr/0001-repository-boundary.md):
 
 - every kernel is a pure-Python floor (the public API, zero runtime
-  dependencies, Python 3.12 or newer);
+  dependencies, Python 3.13 or newer);
 - every numerical kernel has an optional native counterpart in `rust/`
   that reproduces the floor bit for bit, proven by parity tests that
   compare float64 bit patterns, never tolerances; anything a platform
@@ -298,7 +298,7 @@ not correctly rounded; their accuracy is the measured bound recorded in
 
 ## Installation
 
-The package needs Python 3.12 or later. It is installed from this
+The package needs Python 3.13 or later. It is installed from this
 repository; it is not on PyPI yet.
 
 ```bash
@@ -379,10 +379,12 @@ claimed). The local sequence is:
 
 ```bash
 make venv        # .venv with the pinned development toolchain
-make lint        # ruff check + ruff format --check
-make typecheck   # mypy --strict src tools tests benchmarks conftest.py
+make lint        # ruff check, ruff format --check, pydoclint
+make typecheck   # mypy --strict and basedpyright
 make test        # pytest with 100 % statement and branch coverage
 make validate    # kernel manifest, inventory and workflow checks
+make links       # strict documentation site and its internal links
+make changelog   # change fragments render
 make rust        # native crate: fmt, clippy (warnings denied), tests
 make preflight   # the full fail-closed gate sequence
 ```

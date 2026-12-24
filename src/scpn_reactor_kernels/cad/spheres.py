@@ -65,8 +65,12 @@ def sphere_brep(
     rings
         Polar steps from pole to pole; at least
         :data:`~scpn_reactor_kernels.geometry.spheres.MIN_SPHERE_RINGS`.
-    name, role, material_identifier
-        Body identity.
+    name
+        Node name of the body; non-empty.
+    role
+        Declared role token of the body.
+    material_identifier
+        Declared material token; no material property is carried.
 
     Returns
     -------
@@ -102,16 +106,21 @@ def spherical_shell_brep(
 
     Parameters
     ----------
-    inner_radius_m, outer_radius_m
-        Cavity and outer radii; both strictly positive with
-        ``outer_radius_m > inner_radius_m``.
+    inner_radius_m
+        Cavity radius; strictly positive.
+    outer_radius_m
+        Outer radius; ``outer_radius_m > inner_radius_m``.
     centre_z_m
         Height of the common centre on the axis; finite.
     rings
         Polar steps from pole to pole, used for both surfaces; at least
         :data:`~scpn_reactor_kernels.geometry.spheres.MIN_SPHERE_RINGS`.
-    name, role, material_identifier
-        Body identity.
+    name
+        Node name of the body; non-empty.
+    role
+        Declared role token of the body.
+    material_identifier
+        Declared material token; no material property is carried.
 
     Returns
     -------

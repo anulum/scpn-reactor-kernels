@@ -28,7 +28,9 @@ REPO = Path(__file__).resolve().parents[1]
 WORKFLOWS = REPO / ".github" / "workflows"
 CI_WORKFLOWS = ("reusable-static-policy.yml", "reusable-tests.yml")
 LOCAL_TARGETS = ("lint", "typecheck", "test", "validate")
-GATE_TOOLS = frozenset({"ruff", "mypy", "pytest", "python"})
+GATE_TOOLS = frozenset(
+    {"ruff", "mypy", "basedpyright", "pydoclint", "pytest", "python"}
+)
 
 
 def ci_gate_commands(workflow_texts: list[str]) -> set[str]:
@@ -115,6 +117,24 @@ def preflight_commands(root: Path) -> set[str]:
 FULL_SUITE_PREFIX = "pytest -q --cov="
 
 
+def part_of_suite(command: str) -> bool:
+    """Tell whether a hosted command runs tests of this suite and measures nothing.
+
+    Parameters
+    ----------
+    command
+        Hosted gate command.
+
+    Returns
+    -------
+    bool
+        ``True`` for the plain suite, named test files or a marker selection.
+    """
+    return command == "pytest -q" or command.startswith(
+        ("pytest -q tests/", "pytest -q -m ")
+    )
+
+
 def uncovered(reference: set[str], local: set[str]) -> set[str]:
     """Return the hosted commands no local command runs.
 
@@ -128,15 +148,16 @@ def uncovered(reference: set[str], local: set[str]) -> set[str]:
     Returns
     -------
     set[str]
-        Hosted commands missing locally. A hosted ``pytest -q`` run of named
-        test files is covered when the local entry point runs the whole
-        suite with coverage, because that run includes those files.
+        Hosted commands missing locally. A hosted run of named test files, of
+        a marker selection or of the plain suite is covered when the local
+        entry point runs the whole suite with coverage, because that run
+        includes those tests.
     """
     full_suite = any(command.startswith(FULL_SUITE_PREFIX) for command in local)
     return {
         command
         for command in reference - local
-        if not (full_suite and command.startswith("pytest -q tests/"))
+        if not (full_suite and part_of_suite(command))
     }
 
 
@@ -154,6 +175,8 @@ def test_reference_cohort_covers_every_source_root() -> None:
         "pytest -q --cov=src --cov=tools --cov-branch --cov-fail-under=100" in reference
     )
     assert "python tools/audit_workflows.py" in reference
+    assert "pydoclint src tools tests benchmarks conftest.py" in reference
+    assert "basedpyright" in reference
 
 
 def test_make_targets_run_every_hosted_gate() -> None:
@@ -275,3 +298,11 @@ def test_unintended_hook_stage_is_detected(
     text = (REPO / ".pre-commit-config.yaml").read_text(encoding="utf-8")
     assert before in text
     assert expected in hook_stage_findings(text.replace(before, after, 1))
+
+
+def test_conflict_markers_are_refused_outside_a_merge() -> None:
+    """The conflict hook is told to check always; its default skips every file."""
+    text = (REPO / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+    hooks = [hook for repo in yaml.safe_load(text)["repos"] for hook in repo["hooks"]]
+    (conflict,) = [hook for hook in hooks if hook["id"] == "check-merge-conflict"]
+    assert conflict["args"] == ["--assume-in-merge"]

@@ -31,7 +31,7 @@
       "file": "reusable-tests.yml",
       "kind": "reusable",
       "category": 4,
-      "jobs": ["run", "rust"],
+      "jobs": ["run", "versions", "rust"],
       "owner": "unit, component, scientific quality, native parity and benchmark smoke"
     },
     {
@@ -74,7 +74,7 @@
       "kind": "standalone",
       "category": 9,
       "jobs": ["validate"],
-      "owner": "documentation and link validation"
+      "owner": "documentation site, links, accessibility and change fragments"
     },
     {
       "file": "dependency-review.yml",

@@ -31,7 +31,8 @@ SCPN Reactor Kernels — pull request template
 - [ ] `make validate` passes (manifest, inventory)
 - [ ] `make rust` passes and the parity tests run against the rebuilt native module
 - [ ] `reuse lint` and `actionlint` pass
-- [ ] Documentation updated in the same change where behaviour changed
+- [ ] `make links` and `make changelog` pass
+- [ ] Documentation and a change fragment updated where behaviour changed
 
 ## Notes for the reviewer
 

@@ -216,8 +216,12 @@ def face_normal_and_area(v0: Vertex, v1: Vertex, v2: Vertex) -> tuple[Vertex, fl
 
     Parameters
     ----------
-    v0, v1, v2
-        Triangle vertices in face order.
+    v0
+        First triangle vertex in face order.
+    v1
+        Second triangle vertex.
+    v2
+        Third triangle vertex.
 
     Returns
     -------
@@ -269,6 +273,20 @@ def _volume_sum(vertices: tuple[Vertex, ...], faces: tuple[Face, ...]) -> float:
 
 def _require_stream(field: str, stream: Any, minimum: int) -> tuple[Any, ...]:
     """Return a stream as a tuple of rows, or refuse it by name.
+
+    Parameters
+    ----------
+    field
+        ``"vertices"`` or ``"faces"``, so the refusal says which stream.
+    stream
+        The caller's stream, of any type.
+    minimum
+        Smallest accepted number of rows.
+
+    Returns
+    -------
+    tuple
+        The rows of the stream.
 
     Raises
     ------
@@ -338,6 +356,20 @@ def _require_row(field: str, index: int, row: Any) -> tuple[Any, Any, Any]:
 def _require_coordinate(index: int, axis: int, value: Any) -> float:
     """Return one coordinate as a finite double, or refuse it by name.
 
+    Parameters
+    ----------
+    index
+        Position of the vertex in the stream.
+    axis
+        Position of the coordinate in the vertex.
+    value
+        The caller's coordinate, of any type.
+
+    Returns
+    -------
+    float
+        The coordinate as a finite double.
+
     Raises
     ------
     GeometryError
@@ -365,6 +397,22 @@ def _require_coordinate(index: int, axis: int, value: Any) -> float:
 
 def _require_index(index: int, position: int, corner: Any, count: int) -> int:
     """Return one face index as an integer, or refuse it by name.
+
+    Parameters
+    ----------
+    index
+        Position of the face in the stream.
+    position
+        Position of the corner in the face.
+    corner
+        The caller's vertex index, of any type.
+    count
+        Number of vertices of the mesh.
+
+    Returns
+    -------
+    int
+        The index as a Python integer.
 
     Raises
     ------

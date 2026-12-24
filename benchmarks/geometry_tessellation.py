@@ -48,10 +48,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_reactor_kernels.geometry import (  # noqa: E402
+from scpn_reactor_kernels.geometry import (
     TriangleMesh,
     annular_tube,
     circle_point,
@@ -69,6 +66,8 @@ from scpn_reactor_kernels.geometry import (  # noqa: E402
     spherical_shell,
     translate,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-reactor-kernels.geometry-tessellation-benchmark.v1"
 BODIES: Final = (

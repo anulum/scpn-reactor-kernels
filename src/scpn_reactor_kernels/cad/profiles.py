@@ -145,8 +145,12 @@ def profiled_solid_brep(
     profile
         Ordered ``(z, radius)`` samples; at least two, strictly increasing
         in ``z``, radii strictly positive.
-    name, role, material_identifier
-        Body identity.
+    name
+        Node name of the body; non-empty.
+    role
+        Declared role token of the body.
+    material_identifier
+        Declared material token; no material property is carried.
 
     Returns
     -------
@@ -202,8 +206,12 @@ def closed_profiled_solid_brep(
         Ordered ``(z, radius)`` samples; strictly increasing in ``z``, at
         least one end radius exactly zero, every interior radius strictly
         positive.
-    name, role, material_identifier
-        Body identity.
+    name
+        Node name of the body; non-empty.
+    role
+        Declared role token of the body.
+    material_identifier
+        Declared material token; no material property is carried.
 
     Returns
     -------
@@ -248,12 +256,17 @@ def profiled_tube_brep(
 
     Parameters
     ----------
-    inner_profile, outer_profile
-        Ordered ``(z, radius)`` samples of the bore and of the outer
-        surface; same length, pairwise at the same heights, every outer
-        radius strictly larger than its inner radius.
-    name, role, material_identifier
-        Body identity.
+    inner_profile
+        Ordered ``(z, radius)`` samples of the bore.
+    outer_profile
+        Samples of the outer surface; same length, pairwise at the same
+        heights, every outer radius strictly larger than its inner radius.
+    name
+        Node name of the body; non-empty.
+    role
+        Declared role token of the body.
+    material_identifier
+        Declared material token; no material property is carried.
 
     Returns
     -------

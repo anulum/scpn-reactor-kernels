@@ -16,6 +16,8 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-merge-conflict
+        # without this the hook passes every file unless a merge is in progress
+        args: [--assume-in-merge]
       - id: check-yaml
       - id: check-toml
       - id: check-added-large-files
@@ -52,6 +54,12 @@ repos:
     rev: v0.9.3
     hooks:
       - id: taplo-format
+  - repo: https://github.com/errata-ai/vale
+    rev: v3.30.0
+    hooks:
+      - id: vale
+        types: [markdown]
+        args: [--no-wrap]
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.5.0
     hooks:

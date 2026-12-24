@@ -61,8 +61,12 @@ def translate(
     ----------
     vertices
         Vertex stream of a tessellated body.
-    offset_x_m, offset_y_m, offset_z_m
-        Translation in metres; every component finite.
+    offset_x_m
+        Translation along ``x`` in metres; finite.
+    offset_y_m
+        Translation along ``y`` in metres; finite.
+    offset_z_m
+        Translation along ``z`` in metres; finite.
 
     Returns
     -------
@@ -456,8 +460,10 @@ def centre_separation_m(first: Vertex, second: Vertex) -> float:
 
     Parameters
     ----------
-    first, second
-        Centres, in metres.
+    first
+        First centre, in metres.
+    second
+        Second centre, in metres.
 
     Returns
     -------

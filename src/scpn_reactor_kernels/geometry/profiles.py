@@ -240,10 +240,14 @@ def require_aligned_profiles(
 
     Parameters
     ----------
-    inner_name, outer_name
-        Field names reported in the rejection messages.
-    inner, outer
-        Validated profiles of the bore and of the outer surface.
+    inner_name
+        Field name of the bore in the rejection messages.
+    inner
+        Validated profile of the bore.
+    outer_name
+        Field name of the outer surface in the rejection messages.
+    outer
+        Validated profile of the outer surface.
 
     Raises
     ------
@@ -433,10 +437,11 @@ def profiled_tube(
 
     Parameters
     ----------
-    inner_profile, outer_profile
-        Ordered ``(z, radius)`` samples of the bore and of the outer
-        surface; same length, pairwise at the same heights, every outer
-        radius strictly larger than its inner radius.
+    inner_profile
+        Ordered ``(z, radius)`` samples of the bore.
+    outer_profile
+        Samples of the outer surface; same length, pairwise at the same
+        heights, every outer radius strictly larger than its inner radius.
     segments
         Circumferential segments; at least 8 and a multiple of 8.
 

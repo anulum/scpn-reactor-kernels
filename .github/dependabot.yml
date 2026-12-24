@@ -7,8 +7,13 @@
 # SCPN Reactor Kernels — dependency update automation
 #
 # Covers only ecosystems that exist in this repository: the pinned Python
-# validation toolchain and pinned GitHub Actions. Updates cannot bypass the
-# local gate sequence; every update lands through the normal review gates.
+# validation toolchain, the native crate, pinned GitHub Actions, the accessibility
+# checker and the development container. Updates cannot bypass the local
+# gate sequence; every update lands through the normal review gates.
+#
+# Version updates arrive once a month, minor and patch updates together per
+# ecosystem and major updates alone. Security updates do not follow this
+# schedule; Dependabot opens them as soon as an advisory applies.
 
 version: 2
 updates:
@@ -21,10 +26,40 @@ updates:
     exclude-paths:
       - "requirements-cad.txt"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 5
+    groups:
+      python-minor-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "cargo"
+    directory: "/rust"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      rust-minor-patch:
+        update-types: ["minor", "patch"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "npm"
+    directory: "/.github/web-checks"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      web-checks-minor-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      container-minor-patch:
+        update-types: ["minor", "patch"]

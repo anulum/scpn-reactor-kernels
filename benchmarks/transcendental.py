@@ -38,14 +38,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_reactor_kernels.numerics import (  # noqa: E402
+from scpn_reactor_kernels.numerics import (
     exponential,
     natural_log,
     power,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-reactor-kernels.transcendental-benchmark.v1"
 

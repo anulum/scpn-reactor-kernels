@@ -1,0 +1,37 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "type": "SoftwareSourceCode",
+  "name": "SCPN Reactor Kernels",
+  "description": "Shared physics and geometry kernel library of the SCPN Reactor Systems Research Group: published closed forms, deterministic numerics and the tessellation and export substrate used by the reactor device-family repositories, plus optional CAD adapters. The geometry and numerics kernels are pure Python with no runtime dependency, and all of them except the file exports have a native counterpart proven bit-exact by parity tests; the CAD adapters build B-rep solids on a pinned third-party kernel and are checked against analytic forms. Every kernel carries tests and a benchmark. Computational prototypes only; no value describes any real machine.",
+  "author": [
+    {
+      "type": "Person",
+      "id": "https://orcid.org/0009-0009-3560-0851",
+      "givenName": "Miroslav",
+      "familyName": "Šotek",
+      "email": "protoscience@anulum.li",
+      "affiliation": {
+        "type": "Organization",
+        "name": "ANULUM"
+      }
+    }
+  ],
+  "license": "https://spdx.org/licenses/AGPL-3.0-or-later",
+  "keywords": [
+    "fusion energy",
+    "plasma physics",
+    "numerical kernels",
+    "deterministic tessellation",
+    "reproducible computation"
+  ],
+  "version": "3.0.0",
+  "identifier": "https://doi.org/10.5281/zenodo.24963910",
+  "codeRepository": "https://github.com/anulum/scpn-reactor-kernels",
+  "issueTracker": "https://github.com/anulum/scpn-reactor-kernels/issues",
+  "programmingLanguage": [
+    "Python",
+    "Rust"
+  ],
+  "developmentStatus": "https://www.repostatus.org/#wip",
+  "url": "https://github.com/anulum/scpn-reactor-kernels"
+}

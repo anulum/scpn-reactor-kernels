@@ -94,8 +94,34 @@ SURFACES: tuple[Surface, ...] = (
     ),
     Surface(
         "documentation",
-        ("*.md", "docs/*.md", "docs/adr/*.md", "papers/**/*.md"),
-        ("docs-links", "typos", "reuse"),
+        (
+            "*.md",
+            "changelog.d/README.md",
+            "docs/*.md",
+            "docs/adr/*.md",
+            "papers/**/*.md",
+        ),
+        ("docs-links", "site", "vale", "typos", "reuse"),
+    ),
+    Surface(
+        "documentation-site",
+        ("mkdocs.yml", "docs/llms.txt", "docs/assets/stylesheets/*.css"),
+        ("site", "links", "accessibility", "documentation-site"),
+    ),
+    Surface(
+        "change-fragments",
+        ("changelog.d/*.*.md", "changelog.d/changes.md.j2"),
+        ("changelog", "documentation-site", "vale", "reuse"),
+    ),
+    Surface(
+        "accessibility-checker",
+        (".github/web-checks/*.json",),
+        ("accessibility", "osv-scanner", "reuse"),
+    ),
+    Surface(
+        "development-container",
+        (".devcontainer/devcontainer.json",),
+        ("project-metadata", "reuse"),
     ),
     Surface(
         "kernel-manifests",
@@ -142,7 +168,27 @@ SURFACES: tuple[Surface, ...] = (
         ("LICENSE", "LICENSES/*.txt", "NOTICE", "NOTICE.license"),
         ("reuse", "repository-contract"),
     ),
-    Surface("citation", ("CITATION.cff", ".zenodo.json"), ("repository-contract",)),
+    Surface(
+        "ownership-records",
+        (
+            "*.json.license",
+            ".devcontainer/*.json.license",
+            ".github/*.json.license",
+            ".github/web-checks/*.json.license",
+            "benchmarks/results/*.json.license",
+        ),
+        ("file-ownership", "reuse"),
+    ),
+    Surface(
+        "citation",
+        ("CITATION.cff", ".zenodo.json", "codemeta.json"),
+        ("repository-contract", "project-metadata"),
+    ),
+    Surface(
+        "prose-style",
+        (".vale.ini", ".vale/styles/House/*.yml"),
+        ("vale", "yamllint", "reuse"),
+    ),
     Surface(
         "lint-and-scan-config",
         (".semgrep.yml", ".yamllint.yaml", ".markdownlint-cli2.yaml", "taplo.toml"),

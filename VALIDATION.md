@@ -19,8 +19,10 @@ followed by the evidence record of each implemented kernel group.
 | --- | --- | --- |
 | Lint | `ruff check .` | all Python under `src/`, `tools/`, `tests/` and `benchmarks/` |
 | Format | `ruff format --check .` | same scope |
+| Docstrings | `pydoclint src tools tests benchmarks conftest.py` | every documented parameter agrees with its signature |
 | Typing | `mypy --strict src tools tests benchmarks conftest.py` | zero errors, strict mode |
-| Tests + coverage | `pytest -q --cov=src --cov=tools --cov-branch --cov-fail-under=100` | 100 % statement and branch coverage of `src/` and `tools/` |
+| Second type checker | `basedpyright` | zero errors on the same files |
+| Tests + coverage | `pytest -q --cov=src --cov=tools --cov-branch --cov-fail-under=100` | 100 % statement and branch coverage of `src/` and `tools/`, in random order, with warnings as errors |
 | Kernel manifest | `python3 tools/validate_kernels_domain.py kernels-domain.json` | schema, identity, kernel item shape with resolvable module, evidence and benchmark pointers, source lists, ceiling rule, consumer pins, boundary invariants |
 | Kernel inventory | `python3 tools/generate_kernel_inventory.py --check` | committed inventory byte-identical to a fresh generation |
 | Licensing | `reuse lint` | REUSE 3.x compliance of the full tree |
@@ -29,7 +31,13 @@ followed by the evidence record of each implemented kernel group.
 | Native kernels | `make rust` (`cargo fmt --check`, `cargo clippy --all-targets --features python -- -D warnings`, `cargo test` in `rust/`) | formatting, lints with warnings denied, kernel unit tests |
 | Native parity | `pytest -q tests/test_geometry_native_parity.py` | bit-exact float64 agreement of every native kernel with the Python floor (skipped hermetically when the optional native module is absent) |
 | Documentation | `python3 tools/preflight.py --only docs` | UTF-8 readability and relative-link integrity of every Markdown file |
+| Documentation site | `mkdocs build --strict --clean` | every page of `docs/` builds without a warning |
+| Site links | `lychee --offline --include-fragments` | every internal link and anchor of the built site |
+| Change fragments | `towncrier build --draft --version check` | every fragment in `changelog.d/` renders |
 | Orchestrated | `python3 tools/preflight.py` | fail-closed run of all gates above |
+
+`make accessibility` checks every built page against WCAG 2.2 AA with axe. It
+needs Node.js and Chrome and is not part of the preflight; `docs.yml` runs it.
 
 ## Workflow gates
 
@@ -49,25 +57,10 @@ workflow-modularity guard verifies locally and in hosted CI.
 | `pre-commit.yml` | exact pre-commit parity |
 | `codeql.yml` | Python code scanning |
 | `security-audit.yml` | secrets, dependency, licence, and workflow policy |
-| `docs.yml` | strict documentation and link validation, no deployment |
+| `docs.yml` | documentation site, links, accessibility and change fragments, no deployment |
 | `sbom.yml` | reproducible dependency inventory, no release |
 | `scorecard.yml` | read-only supply-chain analysis |
-
-## Shared ecosystem gate
-
-From the monorepo root:
-
-```bash
-python3 agentic-shared/scripts/repository_tier0_scaffold_audit.py \
-  03_CODE/SCPN-REACTOR-SYSTEMS/repositories/SCPN-REACTOR-KERNELS --json
-```
-
-checks the pre-publication local-scaffold profile. This repository now has
-an authorised origin remote and ignored external source records, so that
-bootstrap profile is not a pass/fail gate for the published repository: its
-zero-remote and object-only external-JSON assumptions do not apply. Retain
-its diagnostic output and verify the applicable repository gates above;
-never remove the remote or rewrite source records to satisfy that profile.
+| `dependency-review.yml` | dependency changes of pull requests |
 
 ## Geometry kernels
 

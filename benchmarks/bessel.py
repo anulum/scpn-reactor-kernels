@@ -38,10 +38,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+from scpn_reactor_kernels.numerics import bessel_j0, bessel_j1
 
-from scpn_reactor_kernels.numerics import bessel_j0, bessel_j1  # noqa: E402
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-reactor-kernels.bessel-benchmark.v1"
 

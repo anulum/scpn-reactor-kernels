@@ -222,8 +222,10 @@ def exact_signed_volume(
 
     Parameters
     ----------
-    vertices, faces
-        The mesh, whose coordinates are exact binary doubles.
+    vertices
+        Vertices of the mesh; the coordinates are exact binary doubles.
+    faces
+        Faces of the mesh.
 
     Returns
     -------

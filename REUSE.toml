@@ -8,21 +8,13 @@
 
 version = 1
 
-# JSON cannot carry comments and the PEP 561 marker must stay empty, so
-# machine-readable artefacts are annotated here instead of in-file.
+# The PEP 561 marker must stay empty and llms.txt starts with its title, so
+# these are annotated here. A JSON file has its record beside it.
 [[annotations]]
 path = [
     "src/scpn_reactor_kernels/py.typed",
-    "kernels-domain.json",
-    "kernel-inventory.json",
-    ".zenodo.json",
-    ".github/workflow-inventory.json",
-    ".github/FUNDING.yml",
+    "docs/llms.txt",
     "rust/Cargo.lock",
-    "benchmarks/results/geometry_tessellation.local.json",
-    "benchmarks/results/transcendental.local.json",
-    "benchmarks/results/bessel.local.json",
-    "benchmarks/results/cad.local.json",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = [

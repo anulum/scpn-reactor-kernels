@@ -166,6 +166,11 @@ def _float32(value: float) -> float:
 def _require_bodies(meshes: tuple[TriangleMesh, ...]) -> None:
     """Refuse an empty body list or duplicate node names.
 
+    Parameters
+    ----------
+    meshes
+        Bodies to export.
+
     Raises
     ------
     GeometryError
@@ -404,6 +409,15 @@ def _require_storage(
     mesh: TriangleMesh, local: tuple[Vertex, ...], remedy: str
 ) -> None:
     """Refuse a body the container cannot hold.
+
+    Parameters
+    ----------
+    mesh
+        Body to store.
+    local
+        Its vertices relative to the chosen translation, in doubles.
+    remedy
+        What the caller can do about a refusal.
 
     Raises
     ------

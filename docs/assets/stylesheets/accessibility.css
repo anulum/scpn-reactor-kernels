@@ -1,0 +1,49 @@
+/*
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+SCPN Reactor Kernels — documentation accessibility styles
+*/
+
+/* Contrast of the footer text against the dark footer: 8.6:1. */
+.md-copyright {
+  color: #b3b3b3;
+}
+
+/* Links in running text are underlined, so they never rely on colour alone. */
+.md-typeset a {
+  text-decoration: underline;
+}
+
+/* Long commands wrap: a scrolling block is out of reach for the keyboard. */
+.md-typeset pre > code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* On wide screens the page header above already shows the project name. The
+   repeated title would wrap for long names, where its contrast cannot be
+   checked. The menu of narrow screens keeps it. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__title {
+    display: none;
+  }
+}
+
+/* Tables fit the page: long names and digests wrap instead of scrolling. */
+.md-typeset table:not([class]) {
+  display: table;
+}
+
+.md-typeset table:not([class]) :is(th, td) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset table:not([class]) :is(th, td) code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

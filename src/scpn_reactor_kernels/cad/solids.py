@@ -56,8 +56,10 @@ def require_extent(z_low_m: float, z_high_m: float) -> tuple[float, float]:
 
     Parameters
     ----------
-    z_low_m, z_high_m
-        Axial extent.
+    z_low_m
+        Lower end of the axial extent.
+    z_high_m
+        Upper end of the axial extent.
 
     Returns
     -------
@@ -310,10 +312,16 @@ def cylinder_solid_brep(
     ----------
     radius_m
         Cylinder radius; strictly positive.
-    z_low_m, z_high_m
-        Axial extent; ``z_high_m > z_low_m``.
-    name, role, material_identifier
-        Body identity.
+    z_low_m
+        Lower end of the axial extent.
+    z_high_m
+        Upper end of the axial extent; ``z_high_m > z_low_m``.
+    name
+        Node name of the body; non-empty.
+    role
+        Declared role token of the body.
+    material_identifier
+        Declared material token; no material property is carried.
 
     Returns
     -------
@@ -355,13 +363,20 @@ def annular_tube_brep(
 
     Parameters
     ----------
-    inner_radius_m, outer_radius_m
-        Bore and outer radii; both strictly positive with
-        ``outer_radius_m > inner_radius_m``.
-    z_low_m, z_high_m
-        Axial extent; ``z_high_m > z_low_m``.
-    name, role, material_identifier
-        Body identity.
+    inner_radius_m
+        Bore radius; strictly positive.
+    outer_radius_m
+        Outer radius; ``outer_radius_m > inner_radius_m``.
+    z_low_m
+        Lower end of the axial extent.
+    z_high_m
+        Upper end of the axial extent; ``z_high_m > z_low_m``.
+    name
+        Node name of the body; non-empty.
+    role
+        Declared role token of the body.
+    material_identifier
+        Declared material token; no material property is carried.
 
     Returns
     -------
@@ -409,13 +424,21 @@ def rectangular_prism_brep(
 
     Parameters
     ----------
-    width_x_m, depth_y_m
-        Full extents along ``x`` and ``y``; both strictly positive. The
-        body is centred on the axis in both, as its analytic mesh twin is.
-    z_low_m, z_high_m
-        Axial extent; ``z_high_m > z_low_m``.
-    name, role, material_identifier
-        Body identity.
+    width_x_m
+        Full extent along ``x``; strictly positive. The body is centred on
+        the axis in both directions, as its analytic mesh twin is.
+    depth_y_m
+        Full extent along ``y``; strictly positive.
+    z_low_m
+        Lower end of the axial extent.
+    z_high_m
+        Upper end of the axial extent; ``z_high_m > z_low_m``.
+    name
+        Node name of the body; non-empty.
+    role
+        Declared role token of the body.
+    material_identifier
+        Declared material token; no material property is carried.
 
     Returns
     -------

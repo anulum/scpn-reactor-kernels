@@ -9,12 +9,12 @@
 VENV := .venv/bin
 PYTHON := $(VENV)/python
 
-.PHONY: venv lock lint typecheck test validate rust docs preflight
+.PHONY: venv lock lint typecheck test validate rust docs site links accessibility changelog preflight
 
 # Hash-locked install sets. `make lock` regenerates every requirements-*.txt
 # from its lock input and pyproject.toml for the CI interpreter; CI installs
 # them with --require-hashes.
-LOCK := uv pip compile --quiet --generate-hashes --python-version 3.12 --python-platform x86_64-manylinux_2_31
+LOCK := uv pip compile --quiet --generate-hashes --python-version 3.13 --python-platform x86_64-manylinux_2_31
 LOCK_HEAD := sed -n '1,6p' requirements-dev.in
 LOCK_TITLE := $(shell sed -n '7s/^\# \(.*\) — .*/\1/p' requirements-dev.in)
 
@@ -36,9 +36,11 @@ lock:
 lint:
 	$(VENV)/ruff check .
 	$(VENV)/ruff format --check .
+	$(VENV)/pydoclint src tools tests benchmarks conftest.py
 
 typecheck:
 	$(VENV)/mypy --strict src tools tests benchmarks conftest.py
+	$(VENV)/basedpyright
 
 test:
 	$(VENV)/pytest -q --cov=src --cov=tools --cov-branch --cov-fail-under=100
@@ -53,6 +55,32 @@ rust:
 
 docs:
 	$(PYTHON) tools/preflight.py --only docs
+
+site:
+	$(VENV)/mkdocs build --strict --clean
+
+links: site
+	lychee --offline --include-fragments --no-progress --root-dir $(CURDIR)/build/site build/site
+
+# Every built page against WCAG 2.2 AA with axe, served over HTTP as a reader gets it.
+WEB := build/web-checks
+CHROME ?= $(shell command -v google-chrome chromium 2>/dev/null | head -n 1)
+PORT ?= 8137
+
+accessibility: site
+	mkdir -p $(WEB)
+	cp .github/web-checks/*.json $(WEB)/
+	PUPPETEER_SKIP_DOWNLOAD=1 npm ci --ignore-scripts --no-audit --no-fund --prefix $(WEB)
+	set -eu; \
+	$(PYTHON) -m http.server $(PORT) --bind 127.0.0.1 --directory build/site >/dev/null 2>&1 & \
+	server=$$!; trap 'kill $$server' EXIT; \
+	curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 --output /dev/null http://127.0.0.1:$(PORT)/index.html; \
+	for page in $$(cd build/site && find . -name '*.html' | sort); do \
+	  PUPPETEER_EXECUTABLE_PATH="$(CHROME)" $(WEB)/node_modules/.bin/pa11y --config $(WEB)/pa11y.json "http://127.0.0.1:$(PORT)/$${page#./}" || exit 1; \
+	done
+
+changelog:
+	$(VENV)/towncrier build --draft --version check
 
 preflight:
 	$(PYTHON) tools/preflight.py

@@ -164,8 +164,14 @@ def tetrahedron_volume(
 
     Parameters
     ----------
-    v0, v1, v2, v3
-        Corner coordinates.
+    v0
+        Coordinates of the first corner.
+    v1
+        Coordinates of the second corner.
+    v2
+        Coordinates of the third corner.
+    v3
+        Coordinates of the fourth corner.
 
     Returns
     -------

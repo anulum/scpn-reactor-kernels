@@ -174,9 +174,10 @@ def spherical_shell(
 
     Parameters
     ----------
-    inner_radius_m, outer_radius_m
-        Cavity and outer radii; both strictly positive with
-        ``outer_radius_m > inner_radius_m``.
+    inner_radius_m
+        Cavity radius; strictly positive.
+    outer_radius_m
+        Outer radius; ``outer_radius_m > inner_radius_m``.
     centre_z_m
         Height of the common centre on the axis; finite.
     segments

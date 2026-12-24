@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import shutil
 import sys
@@ -92,10 +93,10 @@ def test_main_reports_pass_for_committed_tree(capsys: Any) -> None:
     assert "workflow-audit: PASS" in capsys.readouterr().out
 
 
-def test_main_defaults_to_working_directory(capsys: Any, monkeypatch: Any) -> None:
+def test_main_defaults_to_working_directory(capsys: Any) -> None:
     """Without arguments the guard audits the current working directory."""
-    monkeypatch.chdir(REPO)
-    assert main([]) == 0
+    with contextlib.chdir(REPO):
+        assert main([]) == 0
     capsys.readouterr()
 
 
@@ -191,7 +192,7 @@ def test_scalar_trigger_is_normalised(tmp_path: Path) -> None:
     _edit(
         root,
         "docs.yml",
-        "on:\n  push:\n  pull_request:\n  workflow_dispatch:",
+        "on:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:",
         "on: push",
     )
     assert audit(root) == []
@@ -203,7 +204,7 @@ def test_quoted_on_key_is_recognised(tmp_path: Path) -> None:
     _edit(
         root,
         "docs.yml",
-        "on:\n  push:\n  pull_request:\n  workflow_dispatch:",
+        "on:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:",
         '"on":\n  push:',
     )
     assert audit(root) == []
