@@ -17,7 +17,9 @@ A workflow that drops any of these fails here before it reaches CI.
 
 from __future__ import annotations
 
+import datetime as dt
 import re
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +29,8 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 WORKFLOWS = REPO / ".github" / "workflows"
 HARDEN = re.compile(r"^step-security/harden-runner@[0-9a-f]{40}$")
+PIP_AUDIT = re.compile(r"(?:python -m pip_audit|pip-audit) -.+$", re.MULTILINE)
+IGNORED_ADVISORY = re.compile(r"--ignore-vuln[ =](\S+)")
 SEMGREP_IMAGE = re.compile(r"docker\.io/semgrep/semgrep:[0-9.]+@sha256:[0-9a-f]{64}")
 DEPENDENCY_REVIEW = re.compile(r"^actions/dependency-review-action@[0-9a-f]{40}$")
 
@@ -97,6 +101,23 @@ def test_osv_scan_covers_every_lock() -> None:
     assert "osv-scanner" in runs
     for lock in locks:
         assert f"-L requirements.txt:{lock}" in runs, lock
+
+
+def test_osv_exceptions_mirror_pip_audit_and_expire() -> None:
+    """Every OSV ignore is a pip-audit option, with a reason and an expiry."""
+    osv = tomllib.loads((REPO / "osv-scanner.toml").read_text(encoding="utf-8"))
+    ignores = osv.get("IgnoredVulns", [])
+    runs = "\n".join(
+        str(step.get("run", "")) for _, _, steps in runner_jobs() for step in steps
+    )
+    audits = PIP_AUDIT.findall(runs)
+    assert audits
+    accepted = {name for audit in audits for name in IGNORED_ADVISORY.findall(audit)}
+    assert {entry["id"] for entry in ignores} == accepted
+    assert "--config osv-scanner.toml" in runs
+    for entry in ignores:
+        assert entry["reason"].strip(), entry["id"]
+        assert isinstance(entry["ignoreUntil"], dt.datetime), entry["id"]
 
 
 def test_semgrep_runs_local_rules_without_network() -> None:

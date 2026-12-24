@@ -53,7 +53,10 @@ jobs:
         run: |
           "$(go env GOPATH)/bin/gitleaks" detect --source . --no-banner --redact
       - name: Dependency vulnerability audit
-        run: pip-audit --disable-pip -r requirements-dev.txt -r requirements-cad.txt -r requirements-audit.txt -r requirements-build.txt
+        # Pillow has no fixed release; osv-scanner.toml holds the reason and the review date.
+        run: >-
+          pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9 --disable-pip
+          -r requirements-dev.txt -r requirements-cad.txt -r requirements-audit.txt -r requirements-build.txt
       - name: Licensing compliance
         run: reuse lint
       - name: Workflow policy lint
@@ -62,6 +65,7 @@ jobs:
       - name: Known-vulnerability scan of every lock (OSV)
         run: >-
           "$(go env GOPATH)/bin/osv-scanner" scan source
+          --config osv-scanner.toml
           -L requirements.txt:requirements-audit.txt
           -L requirements.txt:requirements-build.txt
           -L requirements.txt:requirements-cad.txt
