@@ -32,6 +32,7 @@ HARDEN = re.compile(r"^step-security/harden-runner@[0-9a-f]{40}$")
 PIP_AUDIT = re.compile(r"(?:python -m pip_audit|pip-audit) -.+$", re.MULTILINE)
 IGNORED_ADVISORY = re.compile(r"--ignore-vuln[ =](\S+)")
 SEMGREP_IMAGE = re.compile(r"docker\.io/semgrep/semgrep:[0-9.]+@sha256:[0-9a-f]{64}")
+PACKAGE_INSTALL = "python -m pip install --no-deps -e ."
 DEPENDENCY_REVIEW = re.compile(r"^actions/dependency-review-action@[0-9a-f]{40}$")
 
 
@@ -67,6 +68,29 @@ def runner_jobs() -> list[tuple[str, str, list[dict[str, Any]]]]:
             if "steps" in job:
                 jobs.append((path.name, job_id, job["steps"]))
     return jobs
+
+
+def benchmarks_without_the_package(steps: list[dict[str, Any]]) -> list[str]:
+    """Return the commands that run a benchmark before the package is installed.
+
+    Parameters
+    ----------
+    steps
+        Steps of one job in their order.
+
+    Returns
+    -------
+    list[str]
+        Benchmark commands that would not find the package.
+    """
+    found = []
+    installed = False
+    for line in "\n".join(step.get("run", "") for step in steps).splitlines():
+        command = line.strip()
+        installed = installed or command == PACKAGE_INSTALL
+        if command.startswith("python benchmarks/") and not installed:
+            found.append(command)
+    return found
 
 
 def audit_steps() -> list[dict[str, Any]]:
@@ -148,3 +172,20 @@ def test_a_job_without_hardening_is_detected() -> None:
     """A job whose first step is not the hardening step fails the check."""
     steps = [{"uses": "actions/checkout@" + "0" * 40}]
     assert not HARDEN.match(steps[0].get("uses", ""))
+
+
+def test_every_benchmark_finds_the_installed_package() -> None:
+    """The benchmarks import the package, so their job installs it before."""
+    jobs = [steps for _, _, steps in runner_jobs()]
+    assert sum("python benchmarks/" in yaml.safe_dump(steps) for steps in jobs) == 2
+    assert [benchmarks_without_the_package(steps) for steps in jobs] == [[]] * len(jobs)
+
+
+@pytest.mark.parametrize("later", [[], [{"run": PACKAGE_INSTALL}]])
+def test_a_benchmark_without_the_package_is_detected(
+    later: list[dict[str, Any]],
+) -> None:
+    """A job that installs the package too late or never fails the check."""
+    benchmark = "python benchmarks/bessel.py --points 1000"
+    steps = [{"uses": "actions/checkout@" + "0" * 40}, {"run": benchmark}, *later]
+    assert benchmarks_without_the_package(steps) == [benchmark]

@@ -112,6 +112,7 @@ jobs:
       - name: Build the native module and prove bit-exact parity
         run: |
           python -m pip install --require-hashes -r requirements-dev.txt
+          python -m pip install --no-deps -e .
           python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist ./rust
           python -m pip install --no-deps dist/*.whl
           pytest -q tests/test_geometry_native_parity.py tests/test_numerics_native_parity.py
