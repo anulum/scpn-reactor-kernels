@@ -23,7 +23,7 @@ dynamic = ["version"]
 [project.optional-dependencies]
 cad = [
     "cadquery==2.8.0",
-    "gmsh==4.15.2",
+    "gmsh==5.0.0",
 ]
 
 [tool.setuptools.dynamic]
