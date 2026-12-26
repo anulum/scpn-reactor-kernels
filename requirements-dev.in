@@ -18,7 +18,7 @@ pytest-cov==7.1.0
 coverage==7.18.0
 reuse==6.3.0
 PyYAML==6.0.5
-types-PyYAML==6.0.12.20261223
+types-PyYAML==6.0.12.20261226
 basedpyright==1.40.3
 pydoclint==0.12.1
 pytest-randomly==5.1.0
